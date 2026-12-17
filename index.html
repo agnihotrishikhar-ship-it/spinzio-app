@@ -125,7 +125,18 @@
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Mobile (WhatsApp) *</label>
-                <input type="tel" id="web-phone" required pattern="[6-9][0-9]{9}" placeholder="9876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-cyan-500 outline-none" />
+                <input type="tel" id="web-phone" <input
+  type="tel"
+  id="web-phone"
+  required
+  maxlength="10"
+  inputmode="numeric"
+  pattern="[6-9][0-9]{9}"
+  oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
+  placeholder="10-digit mobile (e.g. 9876543210)"
+  title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9"
+  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-cyan-500 outline-none"
+/>
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Service Type *</label>
@@ -287,7 +298,18 @@
       <h2 class="text-2xl font-extrabold mb-4">🧾 Walk-in Store POS</h2>
       <form onsubmit="handlePosOrder(event)" class="grid sm:grid-cols-2 md:grid-cols-4 gap-3">
         <input type="text" id="pos-name" required placeholder="Customer Name" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
-        <input type="tel" id="pos-phone" required placeholder="Mobile Number" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        <input type="tel" id="pos-phone" <input
+  type="tel"
+  id="pos-phone"
+  required
+  maxlength="10"
+  inputmode="numeric"
+  pattern="[6-9][0-9]{9}"
+  oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
+  placeholder="10-digit Mobile Number"
+  title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9"
+  class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+/>
         <input type="number" step="0.1" min="0.5" id="pos-kg" required placeholder="Weight (kg) / Pcs" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
         <input type="number" min="1" id="pos-amount" required placeholder="Bill Amount (₹)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
         <select id="pos-service" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
@@ -429,7 +451,12 @@
     }
 
     function handleQuickBooking(e) {
-      e.preventDefault();
+      e.preventDefault(); const phone = document.getElementById("web-phone").value.trim();
+if (!/^[6-9]\d{9}$/.test(phone)) {
+  showToast("Please enter a valid 10-digit mobile number (starting with 6-9).");
+  document.getElementById("web-phone").focus();
+  return;
+}
       const id = "SPZ-" + Math.floor(1000 + Math.random() * 9000);
       const order = {
         id,
@@ -454,7 +481,12 @@
     }
 
     function handlePosOrder(e) {
-      e.preventDefault();
+      e.preventDefault(); const phone = document.getElementById("web-phone").value.trim();
+if (!/^[6-9]\d{9}$/.test(phone)) {
+  showToast("Please enter a valid 10-digit mobile number (starting with 6-9).");
+  document.getElementById("web-phone").focus();
+  return;
+}
       const id = "POS-" + Math.floor(1000 + Math.random() * 9000);
       const kg = parseFloat(document.getElementById("pos-kg").value) || 0;
       const amt = parseFloat(document.getElementById("pos-amount").value) || 0;
