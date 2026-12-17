@@ -269,7 +269,7 @@
         };
       } else {
         document.getElementById("profile-meta").textContent = `${staffProfile.phone} • ${staffEmailLoggedIn}`;
-        if (role === "floor_manager") {
+        if (role === "floor_manager" || role === "floor manager") {
           document.getElementById("manager-section").classList.remove("hidden");
         }
         if (role === "admin") {
