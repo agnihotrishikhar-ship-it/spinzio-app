@@ -294,7 +294,7 @@
         });
         ordersCache = all;
         if (role === "rider") renderRiderBoards(all, currentUid);
-        if (role === "floor_manager" || role === "admin") renderManagerBoard(all);
+        if (role === "floor_manager" || role === "floor manager" || role === "admin") renderManagerBoard(all);
         if (role === "admin") renderAdminView();
       }, (err) => {
         console.error("Orders listener error:", err);
