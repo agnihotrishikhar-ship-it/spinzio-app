@@ -12,8 +12,8 @@
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .glass { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); }
     .hero-slide { display: none; }
-    .hero-slide.active { display: block; animation: fadeIn 0.45s ease; }
-    @keyframes fadeIn { from { opacity: 0.4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-slide.active { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0.35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
@@ -48,7 +48,8 @@
     <div class="max-w-7xl mx-auto px-4 py-10 md:py-16 grid md:grid-cols-12 gap-8 items-center">
 
       <!-- Left: 3-Slide Hero Carousel -->
-      <div class="md:col-span-7 space-y-5">
+      <div class="md:col-span-7 space-y-6">
+        <!-- Slide 1: 20% Discount on 1st Order -->
         <div class="hero-slide active space-y-5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
             <span>🎉 Welcome Offer</span><span>•</span><span>Sandi Road, Hardoi</span>
@@ -65,6 +66,7 @@
           </div>
         </div>
 
+        <!-- Slide 2: Process (Book -> Pickup -> Clean -> Deliver) -->
         <div class="hero-slide space-y-5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-xs font-bold">
             <span>⚡ Simple 4-Step Process</span>
@@ -73,13 +75,14 @@
             Book. <span class="text-cyan-400">Pickup.</span> Clean. Deliver.
           </h2>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15"><p class="text-cyan-400 font-extrabold text-sm">01. Book</p><p class="text-xs text-slate-200 mt-1">Schedule a slot online in 30 seconds.</p></div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15"><p class="text-cyan-400 font-extrabold text-sm">01. Book</p><p class="text-xs text-slate-200 mt-1">Choose date &amp; slot online in 30s.</p></div>
             <div class="p-3.5 rounded-xl bg-white/10 border border-white/15"><p class="text-cyan-400 font-extrabold text-sm">02. Pickup</p><p class="text-xs text-slate-200 mt-1">Rider collects from your doorstep.</p></div>
             <div class="p-3.5 rounded-xl bg-white/10 border border-white/15"><p class="text-cyan-400 font-extrabold text-sm">03. Clean</p><p class="text-xs text-slate-200 mt-1">Barcode-tagged wash &amp; steam press.</p></div>
             <div class="p-3.5 rounded-xl bg-white/10 border border-white/15"><p class="text-cyan-400 font-extrabold text-sm">04. Deliver</p><p class="text-xs text-slate-200 mt-1">Fresh delivery in 48 hrs (24 hr express).</p></div>
           </div>
         </div>
 
+        <!-- Slide 3: All Services Overview -->
         <div class="hero-slide space-y-5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-xs font-bold">
             <span>✨ Complete Garment &amp; Home Care</span>
@@ -99,18 +102,27 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-3 pt-2">
-          <button onclick="changeSlide(-1)" class="h-8 w-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-bold">‹</button>
-          <div class="flex items-center gap-2">
-            <button onclick="goToSlide(0)" class="slide-dot h-2.5 w-7 rounded-full bg-cyan-400 transition-all"></button>
-            <button onclick="goToSlide(1)" class="slide-dot h-2.5 w-2.5 rounded-full bg-white/40 transition-all"></button>
-            <button onclick="goToSlide(2)" class="slide-dot h-2.5 w-2.5 rounded-full bg-white/40 transition-all"></button>
+        <!-- Upgraded Slider Control Dock -->
+        <div class="inline-flex flex-wrap items-center gap-2.5 px-3 py-2 rounded-2xl bg-slate-950/60 border border-white/15 backdrop-blur-md shadow-lg">
+          <button type="button" onclick="changeSlide(-1)" aria-label="Previous slide" class="h-8 w-8 rounded-xl bg-white/10 hover:bg-cyan-500 hover:text-slate-950 border border-white/10 text-sm font-extrabold flex items-center justify-center transition">
+            ←
+          </button>
+
+          <div class="flex items-center gap-1.5 px-1">
+            <button type="button" onclick="goToSlide(0)" class="slide-pill px-3 py-1 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold transition">20% Off</button>
+            <button type="button" onclick="goToSlide(1)" class="slide-pill px-3 py-1 rounded-xl bg-white/10 text-slate-200 hover:bg-white/20 text-xs font-bold transition">How It Works</button>
+            <button type="button" onclick="goToSlide(2)" class="slide-pill px-3 py-1 rounded-xl bg-white/10 text-slate-200 hover:bg-white/20 text-xs font-bold transition">Services</button>
           </div>
-          <button onclick="changeSlide(1)" class="h-8 w-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-bold">›</button>
+
+          <button type="button" onclick="changeSlide(1)" aria-label="Next slide" class="h-8 w-8 rounded-xl bg-white/10 hover:bg-cyan-500 hover:text-slate-950 border border-white/10 text-sm font-extrabold flex items-center justify-center transition">
+            →
+          </button>
+
+          <span id="slide-counter" class="pl-1.5 pr-1 text-[11px] font-mono font-bold text-cyan-300">01 / 03</span>
         </div>
       </div>
 
-      <!-- Right: Quick Booking Form with 10-Digit Blocker + Firebase Phone OTP -->
+      <!-- Right: Quick Booking Form with 10-Digit Blocker + Firebase Phone OTP + 7-Day Date & Live Slots -->
       <div id="book-pickup" class="md:col-span-5 bg-white text-slate-900 rounded-2xl p-6 shadow-2xl border border-slate-100">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -171,22 +183,58 @@
             </div>
           </div>
 
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label class="text-xs font-bold text-slate-700">Pickup Address &amp; Landmark *</label>
-              <button type="button" onclick="captureGPS('web-address')" class="text-[11px] font-bold text-cyan-600 hover:underline">📍 Use Live GPS</button>
+          <!-- Area Name (Reverse-Geocoded) + Full Address & Landmark -->
+          <div class="space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-bold text-slate-700">Area / Locality *</label>
+                <button type="button" onclick="captureGPS('web-location-name')" class="text-[11px] font-bold text-cyan-600 hover:underline">📍 Detect My Area</button>
+              </div>
+              <input
+                type="text"
+                id="web-location-name"
+                required
+                placeholder="e.g., Sandi Road, Hardoi (or tap Detect My Area)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-cyan-500 outline-none"
+              />
             </div>
-            <input type="text" id="web-address" required placeholder="House No, Sandi Road / Colony, Hardoi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-cyan-500 outline-none" />
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">House No., Street &amp; Landmark *</label>
+              <input
+                type="text"
+                id="web-address"
+                required
+                placeholder="House No., Colony & Landmark (e.g., Near Petrol Pump)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-cyan-500 outline-none"
+              />
+            </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Pickup Slot</label>
-            <select id="web-slot" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
-              <option>Morning (9 AM – 12 PM)</option>
-              <option>Afternoon (12 PM – 4 PM)</option>
-              <option>Evening (4 PM – 8 PM)</option>
-            </select>
+          <!-- Next 7 Days Date Selector + Live Slot Availability -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Pickup Date (Next 7 Days) *</label>
+              <select
+                id="web-date"
+                required
+                onchange="renderPickupSlots()"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-cyan-500 outline-none"
+              ></select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-bold text-slate-700">Pickup Slot *</label>
+                <span id="slot-summary-badge" class="text-[10px] font-extrabold text-cyan-700"></span>
+              </div>
+              <select
+                id="web-slot"
+                required
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-cyan-500 outline-none"
+              ></select>
+            </div>
           </div>
+          <p id="slot-detail-note" class="text-[11px] text-slate-500 -mt-1"></p>
 
           <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm shadow-md transition">
             Confirm Pickup &amp; Get Tracking ID
@@ -295,20 +343,114 @@
     window.orders = orders;
     window.isPhoneVerified = false;
 
+    // 3-Slide Hero Carousel + Dock
     let currentSlide = 0;
     const slides = document.querySelectorAll(".hero-slide");
-    const dots = document.querySelectorAll(".slide-dot");
+    const pills = document.querySelectorAll(".slide-pill");
     function goToSlide(idx) {
       currentSlide = (idx + slides.length) % slides.length;
       slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
-      dots.forEach((d, i) => {
-        d.className = i === currentSlide
-          ? "slide-dot h-2.5 w-7 rounded-full bg-cyan-400 transition-all"
-          : "slide-dot h-2.5 w-2.5 rounded-full bg-white/40 transition-all";
+      pills.forEach((p, i) => {
+        p.className = i === currentSlide
+          ? "slide-pill px-3 py-1 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold transition"
+          : "slide-pill px-3 py-1 rounded-xl bg-white/10 text-slate-200 hover:bg-white/20 text-xs font-bold transition";
       });
+      const counter = document.getElementById("slide-counter");
+      if (counter) counter.textContent = `0${currentSlide + 1} / 0${slides.length}`;
     }
     function changeSlide(dir) { goToSlide(currentSlide + dir); }
-    setInterval(() => changeSlide(1), 5500);
+    setInterval(() => changeSlide(1), 6000);
+
+    // Next 7 Days Date Options + Live Slot Capacity
+    const PICKUP_SLOTS = [
+      { id: "Morning (9 AM – 12 PM)", label: "Morning (9 AM – 12 PM)", capacity: 6, endHour: 12 },
+      { id: "Afternoon (12 PM – 4 PM)", label: "Afternoon (12 PM – 4 PM)", capacity: 6, endHour: 16 },
+      { id: "Evening (4 PM – 8 PM)", label: "Evening (4 PM – 8 PM)", capacity: 6, endHour: 20 }
+    ];
+
+    function formatIsoDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function populateNextSevenDays() {
+      const dateSelect = document.getElementById("web-date");
+      if (!dateSelect) return;
+      const today = new Date();
+      const weekdayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      const options = [];
+      for (let i = 0; i < 7; i++) {
+        const dt = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+        const iso = formatIsoDate(dt);
+        const dayText = `${weekdayNames[dt.getDay()]}, ${dt.getDate()} ${monthNames[dt.getMonth()]}`;
+        const tag = i === 0 ? "Today — " : i === 1 ? "Tomorrow — " : "";
+        options.push(`<option value="${iso}">${tag}${dayText}</option>`);
+      }
+      dateSelect.innerHTML = options.join("");
+    }
+
+    function getSlotRemaining(dateIso, slotId) {
+      const allOrders = window.orders || orders || [];
+      const slotDef = PICKUP_SLOTS.find(s => s.id === slotId);
+      if (!slotDef) return 0;
+
+      const bookedCount = allOrders.filter(o => {
+        const orderDate = String(o.pickupDate || (o.createdAt || "").slice(0, 10));
+        return orderDate === dateIso && o.slot === slotId && o.status !== "Cancelled";
+      }).length;
+
+      return Math.max(0, slotDef.capacity - bookedCount);
+    }
+
+    function renderPickupSlots() {
+      const dateSelect = document.getElementById("web-date");
+      const slotSelect = document.getElementById("web-slot");
+      const summaryEl = document.getElementById("slot-summary-badge");
+      const noteEl = document.getElementById("slot-detail-note");
+      if (!dateSelect || !slotSelect) return;
+
+      const selectedDate = dateSelect.value || formatIsoDate(new Date());
+      const todayIso = formatIsoDate(new Date());
+      const isToday = selectedDate === todayIso;
+      const nowHour = new Date().getHours();
+      const prevSlot = slotSelect.value;
+
+      let totalOpen = 0;
+
+      slotSelect.innerHTML = PICKUP_SLOTS.map(slot => {
+        const left = getSlotRemaining(selectedDate, slot.id);
+        const slotExpiredToday = isToday && nowHour >= slot.endHour;
+        const effectiveLeft = slotExpiredToday ? 0 : left;
+        totalOpen += effectiveLeft;
+
+        if (slotExpiredToday) {
+          return `<option value="${slot.id}" disabled>${slot.label} — Closed Today</option>`;
+        }
+        if (effectiveLeft === 0) {
+          return `<option value="${slot.id}" disabled>${slot.label} — Full (0 left)</option>`;
+        }
+        return `<option value="${slot.id}">${slot.label} — ${effectiveLeft} ${effectiveLeft === 1 ? "slot" : "slots"} left</option>`;
+      }).join("");
+
+      const firstOpen = Array.from(slotSelect.options).find(opt => !opt.disabled);
+      if (prevSlot && Array.from(slotSelect.options).some(o => o.value === prevSlot && !o.disabled)) {
+        slotSelect.value = prevSlot;
+      } else if (firstOpen) {
+        slotSelect.value = firstOpen.value;
+      }
+
+      if (summaryEl) summaryEl.textContent = `${totalOpen} open`;
+      if (noteEl) {
+        noteEl.textContent = firstOpen
+          ? `Showing live availability for ${selectedDate}. Book up to 6 days ahead anytime.`
+          : "No slots open on this date. Try another day from the next 7 days.";
+      }
+    }
+    window.renderPickupSlots = renderPickupSlots;
 
     function showRateTab(name) {
       document.querySelectorAll(".rate-panel").forEach(p => p.classList.add("hidden"));
@@ -325,17 +467,40 @@
       window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
     }
 
-    function captureGPS(inputId) {
+    async function captureGPS(inputId) {
       if (!navigator.geolocation) return showToast("GPS not supported on this device.");
-      showToast("Fetching GPS coordinates...");
+      const el = document.getElementById(inputId);
+      showToast("Detecting your area name...");
+      el.value = "Detecting area...";
+
       navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const coords = `GPS (${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)})`;
-          const el = document.getElementById(inputId);
-          el.value = el.value ? `${el.value} — ${coords}` : coords;
-          showToast("Live location attached!");
+        async (pos) => {
+          const lat = pos.coords.latitude;
+          const lon = pos.coords.longitude;
+          try {
+            const res = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=16&addressdetails=1`
+            );
+            const data = await res.json();
+            const a = data.address || {};
+            const placeName = [
+              a.neighbourhood || a.suburb || a.road || a.village,
+              a.city || a.town || a.county || a.state_district,
+              a.state
+            ].filter(Boolean).join(", ");
+
+            el.value = placeName || data.display_name || "Location detected";
+            el.dataset.mapUrl = `https://www.google.com/maps?q=${lat},${lon}`;
+            showToast("Area name detected!");
+          } catch (err) {
+            el.value = "";
+            showToast("Could not detect area name. Please type manually.");
+          }
         },
-        () => showToast("Location permission denied. Enter address manually.")
+        () => {
+          el.value = "";
+          showToast("Location permission denied. Please type area manually.");
+        }
       );
     }
 
@@ -388,14 +553,27 @@
       if (!/^[6-9]\d{9}$/.test(phone)) return showToast("Enter a valid 10-digit mobile number (starting with 6-9).");
       if (!window.isPhoneVerified) return showToast("Please verify your mobile number with OTP first.");
 
+      const slotSelect = document.getElementById("web-slot");
+      if (!slotSelect.value || slotSelect.options[slotSelect.selectedIndex]?.disabled) {
+        return showToast("Selected pickup slot is unavailable.");
+      }
+
+      const pickupDate = document.getElementById("web-date").value;
+      const slotLabel = slotSelect.value;
+      const areaName = document.getElementById("web-location-name").value.trim();
+      const landmarkAddr = document.getElementById("web-address").value.trim();
+      const mapUrl = document.getElementById("web-location-name").dataset.mapUrl || "";
+
       const id = "SPZ-" + Math.floor(1000 + Math.random() * 9000);
       const order = {
         id,
         customerName: document.getElementById("web-name").value.trim(),
         phone,
         service: document.getElementById("web-service").value,
-        address: document.getElementById("web-address").value.trim(),
-        slot: document.getElementById("web-slot").value,
+        address: `${landmarkAddr} | Area: ${areaName}`,
+        mapUrl,
+        pickupDate,
+        slot: slotLabel,
         speed: document.getElementById("web-speed").value,
         amount: 0,
         status: "Pickup Scheduled",
@@ -410,11 +588,14 @@
       if (typeof window.spinzioSaveOrder === "function") window.spinzioSaveOrder(order);
 
       const card = document.getElementById("last-booking-card");
-      card.innerHTML = `<strong>Pickup Confirmed!</strong> Order ID: <span class="font-mono font-bold">${id}</span> • 20% OFF applied on 1st order.`;
+      card.innerHTML = `<strong>Pickup Confirmed!</strong> ID: <span class="font-mono font-bold">${id}</span> • ${pickupDate} (${slotLabel}) • 20% OFF on 1st order.`;
       card.classList.remove("hidden");
       document.getElementById("track-input").value = id;
       renderTracker();
+      renderPickupSlots();
       e.target.reset();
+      populateNextSevenDays();
+      renderPickupSlots();
       resetOtpVerification();
       document.getElementById("otp-verify-row").classList.add("hidden");
       showToast(`Booking ${id} confirmed!`);
@@ -430,13 +611,16 @@
           <div class="p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
             <div>
               <p class="font-extrabold text-slate-900">${o.id} — ${o.customerName}</p>
-              <p class="text-xs text-slate-500">${o.service} • ${o.address}</p>
+              <p class="text-xs text-slate-500">${o.service} • ${o.pickupDate || ""} (${o.slot || ""}) • ${o.address}</p>
             </div>
             <span class="px-3 py-1 rounded-full bg-cyan-50 text-cyan-800 text-xs font-extrabold">${o.status}</span>
           </div>`).join("")
         : `<p class="text-sm text-rose-600 font-semibold">No order found for "${q}".</p>`;
     }
     window.renderTracker = renderTracker;
+
+    populateNextSevenDays();
+    renderPickupSlots();
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
@@ -494,6 +678,7 @@
         window.orders = liveOrders;
         localStorage.setItem("spinzio_orders", JSON.stringify(liveOrders));
         if (typeof window.renderTracker === "function") window.renderTracker();
+        if (typeof window.renderPickupSlots === "function") window.renderPickupSlots();
       }
     });
   </script>
