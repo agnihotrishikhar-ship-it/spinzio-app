@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spinzio™ Staff &amp; Rider Portal</title>
+  <title>Spinzio™ Operations, Floor &amp; Rider Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -17,16 +17,16 @@
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen">
 
-  <!-- Stage 1 & 2: Staff / Rider Login (ID + Password + OTP) -->
+  <!-- Stage 1 & 2: Login (ID/Email + Password + OTP) -->
   <div id="auth-gate" class="max-w-md mx-auto mt-10 bg-white p-6 rounded-2xl shadow-lg border border-slate-200">
     <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-700">Spinzio™ Secure Access</span>
-    <h1 class="text-2xl font-extrabold mt-1">Staff &amp; Rider Sign In</h1>
+    <h1 class="text-2xl font-extrabold mt-1">Staff, Manager &amp; Rider Sign In</h1>
     <p class="text-xs text-slate-500 mt-1">Step 1: Login ID &amp; Password • Step 2: Mobile OTP</p>
 
     <form id="cred-form" class="mt-5 space-y-3">
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Login ID (Staff Email)</label>
-        <input id="staff-email" type="email" required placeholder="rider1@spinzio.in"
+        <input id="staff-email" type="email" required placeholder="rider1@spinzio.in / manager@spinzio.in / admin@spinzio.in"
           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-cyan-500" />
       </div>
       <div>
@@ -56,20 +56,20 @@
 
   <!-- Portal Dashboard -->
   <div id="portal-app" class="hidden max-w-6xl mx-auto p-4 sm:p-6 space-y-6">
-    <!-- Rider Profile Header -->
+    <!-- User / Role Header -->
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <div class="h-12 w-12 rounded-2xl bg-cyan-600 text-white font-extrabold flex items-center justify-center text-lg">R</div>
+        <div id="profile-avatar" class="h-12 w-12 rounded-2xl bg-cyan-600 text-white font-extrabold flex items-center justify-center text-lg">S</div>
         <div>
           <div class="flex items-center gap-2">
-            <h2 id="profile-name" class="text-lg font-extrabold">Rider</h2>
-            <span id="profile-role" class="px-2.5 py-0.5 rounded-full bg-cyan-50 text-cyan-800 text-[11px] font-extrabold uppercase">rider</span>
+            <h2 id="profile-name" class="text-lg font-extrabold">User</h2>
+            <span id="profile-role" class="px-2.5 py-0.5 rounded-full bg-cyan-50 text-cyan-800 text-[11px] font-extrabold uppercase">role</span>
           </div>
-          <p id="profile-meta" class="text-xs text-slate-500 mt-0.5">Phone • Vehicle • Completed Duties: 0</p>
+          <p id="profile-meta" class="text-xs text-slate-500 mt-0.5"></p>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button id="toggle-online-btn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">
+        <button id="toggle-online-btn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">
           Online (Receiving Flash)
         </button>
         <button id="logout-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">
@@ -78,26 +78,43 @@
       </div>
     </div>
 
-    <!-- Flashing Open Duties (Multi-Rider Race Safe) -->
-    <section class="space-y-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-amber-800">⚡ Flashing Open Duties (First Accept Wins)</h3>
-        <span id="open-duty-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">0 Open</span>
-      </div>
-      <div id="open-duties-grid" class="grid md:grid-cols-2 gap-4"></div>
+    <!-- Admin Summary Cards (Shown for admin) -->
+    <section id="admin-section" class="hidden space-y-4">
+      <h3 class="text-lg font-extrabold text-slate-900">📊 Admin Overview</h3>
+      <div id="admin-stats" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+      <div id="admin-riders-list" class="grid md:grid-cols-3 gap-3"></div>
     </section>
 
-    <!-- My Accepted & Active Duties -->
-    <section class="space-y-3">
-      <h3 class="text-lg font-extrabold text-slate-900">🛵 My Assigned &amp; Active Duties</h3>
-      <div id="my-duties-grid" class="grid md:grid-cols-2 gap-4"></div>
+    <!-- Floor Manager Section (Shown for floor_manager and admin) -->
+    <section id="manager-section" class="hidden space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-indigo-900">🏭 Floor Manager — Live Orders &amp; Dispatch</h3>
+        <span id="manager-order-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-900">0 Orders</span>
+      </div>
+      <div id="manager-orders-grid" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Rider Section (Shown for rider) -->
+    <section id="rider-section" class="hidden space-y-6">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold text-amber-800">⚡ Flashing Open Duties (First Accept Wins)</h3>
+          <span id="open-duty-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">0 Open</span>
+        </div>
+        <div id="open-duties-grid" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-lg font-extrabold text-slate-900">🛵 My Assigned &amp; Active Duties</h3>
+        <div id="my-duties-grid" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
     </section>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, collection, doc, getDoc, setDoc, onSnapshot, query, orderBy, runTransaction, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, getDoc, setDoc, updateDoc, onSnapshot, runTransaction, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyD6DVp7vEboKpXV2wfIQbBGkZOZC8ra9MM",
@@ -116,10 +133,13 @@
     let currentUser = null;
     let staffProfile = null;
     let riderProfile = null;
+    let ridersCache = [];
+    let ordersCache = [];
     let otpConfirmation = null;
     let recaptchaVerifier = null;
     let unsubOrders = null;
     let unsubRider = null;
+    let unsubAllRiders = null;
 
     const authMsg = document.getElementById("auth-msg");
 
@@ -171,41 +191,71 @@
       document.getElementById("auth-gate").classList.add("hidden");
       document.getElementById("portal-app").classList.remove("hidden");
 
-      const riderRef = doc(db, "riders", currentUser.uid);
-      const rSnap = await getDoc(riderRef);
-      if (!rSnap.exists()) {
-        await setDoc(riderRef, {
-          name: staffProfile.name || currentUser.email,
-          phone: staffProfile.phone,
-          vehicleNumber: staffProfile.vehicleNumber || "UP30-XX-XXXX",
-          active: true,
-          completedPickups: 0
+      const role = (staffProfile.role || "rider").toLowerCase();
+      document.getElementById("profile-name").textContent = staffProfile.name || currentUser.email;
+      document.getElementById("profile-role").textContent = role;
+      document.getElementById("profile-avatar").textContent = (staffProfile.name || "S").charAt(0).toUpperCase();
+
+      if (role === "rider") {
+        document.getElementById("rider-section").classList.remove("hidden");
+        document.getElementById("toggle-online-btn").classList.remove("hidden");
+
+        const riderRef = doc(db, "riders", currentUser.uid);
+        const rSnap = await getDoc(riderRef);
+        if (!rSnap.exists()) {
+          await setDoc(riderRef, {
+            name: staffProfile.name || currentUser.email,
+            phone: staffProfile.phone,
+            vehicleNumber: staffProfile.vehicleNumber || "UP30-XX-XXXX",
+            active: true,
+            completedPickups: 0
+          });
+        }
+
+        unsubRider = onSnapshot(riderRef, (snap) => {
+          riderProfile = { id: snap.id, ...snap.data() };
+          document.getElementById("profile-meta").textContent =
+            `${riderProfile.phone} • Vehicle: ${riderProfile.vehicleNumber} • Completed: ${riderProfile.completedPickups || 0}`;
+
+          const btn = document.getElementById("toggle-online-btn");
+          btn.textContent = riderProfile.active ? "Online (Receiving Flash)" : "Offline";
+          btn.className = riderProfile.active
+            ? "px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold"
+            : "px-3.5 py-2 rounded-xl bg-slate-400 text-white text-xs font-extrabold";
         });
+
+        document.getElementById("toggle-online-btn").onclick = async () => {
+          await setDoc(riderRef, { active: !riderProfile.active }, { merge: true });
+        };
+      } else {
+        document.getElementById("profile-meta").textContent = `${staffProfile.phone} • ${currentUser.email}`;
+        if (role === "floor_manager") {
+          document.getElementById("manager-section").classList.remove("hidden");
+        }
+        if (role === "admin") {
+          document.getElementById("admin-section").classList.remove("hidden");
+          document.getElementById("manager-section").classList.remove("hidden");
+          unsubAllRiders = onSnapshot(collection(db, "riders"), (snap) => {
+            ridersCache = [];
+            snap.forEach(d => ridersCache.push({ id: d.id, ...d.data() }));
+            renderAdminView();
+          });
+        }
       }
 
-      unsubRider = onSnapshot(riderRef, (snap) => {
-        riderProfile = { id: snap.id, ...snap.data() };
-        document.getElementById("profile-name").textContent = riderProfile.name;
-        document.getElementById("profile-role").textContent = staffProfile.role || "rider";
-        document.getElementById("profile-meta").textContent =
-          `${riderProfile.phone} • Vehicle: ${riderProfile.vehicleNumber} • Completed: ${riderProfile.completedPickups || 0}`;
-
-        const btn = document.getElementById("toggle-online-btn");
-        btn.textContent = riderProfile.active ? "Online (Receiving Flash)" : "Offline";
-        btn.className = riderProfile.active
-          ? "px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold"
-          : "px-3.5 py-2 rounded-xl bg-slate-400 text-white text-xs font-extrabold";
-      });
-
-      document.getElementById("toggle-online-btn").onclick = async () => {
-        await setDoc(riderRef, { active: !riderProfile.active }, { merge: true });
-      };
-
-      const qOrders = query(collection(db, "orders"), orderBy("updatedAt", "desc"));
+      const qOrders = collection(db, "orders");
       unsubOrders = onSnapshot(qOrders, (snap) => {
         const all = [];
         snap.forEach(d => all.push({ docId: d.id, ...d.data() }));
-        renderDutyBoards(all);
+        all.sort((a, b) => {
+          const ta = a.updatedAt?.toMillis ? a.updatedAt.toMillis() : Date.parse(a.updatedAt || 0) || 0;
+          const tb = b.updatedAt?.toMillis ? b.updatedAt.toMillis() : Date.parse(b.updatedAt || 0) || 0;
+          return tb - ta;
+        });
+        ordersCache = all;
+        if (role === "rider") renderRiderBoards(all);
+        if (role === "floor_manager" || role === "admin") renderManagerBoard(all);
+        if (role === "admin") renderAdminView();
       });
     }
 
@@ -218,7 +268,7 @@
       return `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=two-wheeler`;
     }
 
-    function renderDutyBoards(ordersList) {
+    function renderRiderBoards(ordersList) {
       const openDuties = ordersList.filter(o =>
         !o.assignedRiderId &&
         o.status !== "Cancelled" &&
@@ -240,9 +290,9 @@
               <span class="font-mono font-extrabold text-sm">${o.id || o.docId}</span>
               <span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[11px] font-extrabold">NEW DUTY FLASH</span>
             </div>
-            <p class="font-bold text-slate-900">${o.customerName} • <a href="tel:${o.phone}" class="text-cyan-700 underline">${o.phone}</a></p>
-            <p class="text-xs text-slate-700">${o.service} • ${o.pickupDate || ""} (${o.slot || ""})</p>
-            <p class="text-xs text-slate-600">${o.address}</p>
+            <p class="font-bold text-slate-900">${o.customerName || "Customer"} • <a href="tel:${o.phone || ""}" class="text-cyan-700 underline">${o.phone || ""}</a></p>
+            <p class="text-xs text-slate-700">${o.service || "Laundry"} • ${o.pickupDate || ""} (${o.slot || ""})</p>
+            <p class="text-xs text-slate-600">${o.address || ""}</p>
             <div class="flex gap-2 pt-1">
               <button onclick="acceptDuty('${o.docId}')" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
                 Accept Duty
@@ -261,8 +311,8 @@
               <span class="font-mono font-extrabold text-sm">${o.id || o.docId}</span>
               <span class="px-2.5 py-0.5 rounded-full bg-cyan-50 text-cyan-800 text-[11px] font-extrabold">${o.status}</span>
             </div>
-            <p class="font-bold text-slate-900">${o.customerName} • <a href="tel:${o.phone}" class="text-cyan-700 underline">${o.phone}</a></p>
-            <p class="text-xs text-slate-600">${o.address}</p>
+            <p class="font-bold text-slate-900">${o.customerName || "Customer"} • <a href="tel:${o.phone || ""}" class="text-cyan-700 underline">${o.phone || ""}</a></p>
+            <p class="text-xs text-slate-600">${o.address || ""}</p>
             <div class="flex flex-wrap gap-2 pt-1">
               <a href="${buildNavUrl(o)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold">
                 Navigate to Customer
@@ -275,7 +325,67 @@
         : `<p class="text-xs text-slate-500 bg-white p-4 rounded-xl border border-slate-200">Abhi koi duty aapko assign nahi hai.</p>`;
     }
 
-    // Exclusive Atomic Duty Accept (Prevents two riders from grabbing same duty)
+    function renderManagerBoard(ordersList) {
+      document.getElementById("manager-order-count").textContent = `${ordersList.length} Orders`;
+      const grid = document.getElementById("manager-orders-grid");
+      grid.innerHTML = ordersList.length
+        ? ordersList.map(o => `
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-extrabold text-sm">${o.id || o.docId}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 text-[11px] font-extrabold">${o.status || "Pending"}</span>
+            </div>
+            <p class="font-bold text-slate-900">${o.customerName || "Customer"} • ${o.phone || ""}</p>
+            <p class="text-xs text-slate-600">${o.service || "Laundry"} • ${o.address || ""}</p>
+            <p class="text-xs font-semibold text-slate-700">Rider: ${o.assignedRiderName || "Unassigned"}</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <select onchange="updateOrderStatus('${o.docId}', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">
+                <option value="">Change Status...</option>
+                <option value="Picked Up">Picked Up</option>
+                <option value="In Wash / Process">In Wash / Process</option>
+                <option value="Ready for Delivery">Ready for Delivery</option>
+                <option value="Delivered">Delivered</option>
+              </select>
+              <a href="${buildNavUrl(o)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">
+                Map
+              </a>
+            </div>
+          </div>`).join("")
+        : `<p class="text-xs text-slate-500 bg-white p-4 rounded-xl border border-slate-200">Koi order nahi mila.</p>`;
+    }
+
+    function renderAdminView() {
+      const total = ordersCache.length;
+      const unassigned = ordersCache.filter(o => !o.assignedRiderId && o.status !== "Cancelled" && o.status !== "Delivered").length;
+      const delivered = ordersCache.filter(o => o.status === "Delivered").length;
+      const activeRiders = ridersCache.filter(r => r.active).length;
+
+      document.getElementById("admin-stats").innerHTML = `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-xs text-slate-500 font-bold">Total Orders</p><p class="text-2xl font-extrabold mt-1">${total}</p></div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-xs text-slate-500 font-bold">Open / Unassigned</p><p class="text-2xl font-extrabold text-amber-700 mt-1">${unassigned}</p></div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-xs text-slate-500 font-bold">Delivered</p><p class="text-2xl font-extrabold text-emerald-700 mt-1">${delivered}</p></div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-xs text-slate-500 font-bold">Active Riders</p><p class="text-2xl font-extrabold text-cyan-700 mt-1">${activeRiders}/${ridersCache.length}</p></div>
+      `;
+
+      document.getElementById("admin-riders-list").innerHTML = ridersCache.map(r => `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200">
+          <p class="font-extrabold text-sm">${r.name || r.id}</p>
+          <p class="text-xs text-slate-500 mt-0.5">${r.phone || ""} • ${r.vehicleNumber || ""}</p>
+          <p class="text-xs font-bold mt-2 ${r.active ? "text-emerald-700" : "text-slate-400"}">
+            ${r.active ? "● Online" : "○ Offline"} • Completed: ${r.completedPickups || 0}
+          </p>
+        </div>
+      `).join("");
+    }
+
+    window.updateOrderStatus = async function(orderDocId, nextStatus) {
+      if (!nextStatus) return;
+      await updateDoc(doc(db, "orders", orderDocId), {
+        status: nextStatus,
+        updatedAt: new Date().toISOString()
+      });
+    };
+
     window.acceptDuty = async function(orderDocId) {
       const orderRef = doc(db, "orders", orderDocId);
       try {
@@ -288,7 +398,7 @@
           }
           tx.update(orderRef, {
             assignedRiderId: currentUser.uid,
-            assignedRiderName: riderProfile?.name || currentUser.email,
+            assignedRiderName: riderProfile?.name || staffProfile?.name || currentUser.email,
             status: "Rider Assigned",
             updatedAt: new Date().toISOString()
           });
@@ -318,6 +428,7 @@
     document.getElementById("logout-btn").addEventListener("click", async () => {
       if (unsubOrders) unsubOrders();
       if (unsubRider) unsubRider();
+      if (unsubAllRiders) unsubAllRiders();
       await signOut(auth);
       location.reload();
     });
