@@ -21,6 +21,8 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Google Maps JavaScript API + Places -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDj7BKDyLu-iq80idIghOYfZ1mFGReSGIQ&libraries=places" async defer></script>
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
     .glass { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); }
@@ -28,6 +30,7 @@
     .hero-slide.active { display: block; animation: fadeIn 0.4s ease; }
     @keyframes fadeIn { from { opacity: 0.35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
     details summary::-webkit-details-marker { display: none; }
+    .pac-container { z-index: 9999 !important; border-radius: 12px; font-family: 'Plus Jakarta Sans', sans-serif; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
@@ -64,7 +67,6 @@
 
       <!-- Left: 3-Slide Hero Carousel -->
       <div class="md:col-span-7 space-y-6">
-        <!-- Slide 1: 20% Discount on 1st Order -->
         <div class="hero-slide active space-y-5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
             <span>🎉 Welcome Offer</span><span>•</span><span>Sandi Road, Hardoi</span>
@@ -81,7 +83,6 @@
           </div>
         </div>
 
-        <!-- Slide 2: 4-Step Process -->
         <div class="hero-slide space-y-5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-xs font-bold">
             <span>⚡ Simple 4-Step Process</span>
@@ -97,7 +98,6 @@
           </div>
         </div>
 
-        <!-- Slide 3: All Services Overview -->
         <div class="hero-slide space-y-5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-xs font-bold">
             <span>✨ Complete Garment &amp; Home Care</span>
@@ -130,7 +130,7 @@
         </div>
       </div>
 
-      <!-- Right: Quick Booking Form with OTP + Live Autocomplete + GPS + Separate Landmark + 7-Day Live Slots -->
+      <!-- Right: Quick Booking Form -->
       <div id="book-pickup" class="md:col-span-5 bg-white text-slate-900 rounded-2xl p-6 shadow-2xl border border-slate-100">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -191,7 +191,7 @@
             </div>
           </div>
 
-          <!-- Area / Locality with Live Autocomplete + High-Accuracy GPS + Pin Verify -->
+          <!-- Google Places Autocomplete + GPS + Draggable Map Pin -->
           <div class="space-y-2.5">
             <div>
               <div class="flex items-center justify-between mb-1">
@@ -203,16 +203,12 @@
                 id="web-location-name"
                 autocomplete="off"
                 required
-                placeholder="Type area (e.g., Sandi Road, Hardoi)"
+                placeholder="Type Avas Vikas, Hardevganj, Sandi Road..."
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-cyan-500 outline-none"
               />
-              <div class="relative">
-                <div
-                  id="location-suggestions"
-                  class="hidden absolute left-0 right-0 top-1 z-50 bg-white border border-slate-300 rounded-xl shadow-xl max-h-52 overflow-y-auto divide-y divide-slate-100 text-xs"
-                ></div>
-              </div>
               <p id="gps-pin-status" class="text-[11px] font-semibold text-emerald-700 mt-1 hidden"></p>
+              <div id="gmap-picker" class="hidden w-full h-52 rounded-xl border border-slate-300 mt-2 overflow-hidden"></div>
+              <p id="gmap-tip" class="hidden text-[11px] text-slate-500 mt-1">Pin ko ungli se drag karke exact gate par set karein.</p>
             </div>
 
             <div>
@@ -453,7 +449,6 @@
     window.orders = orders;
     window.isPhoneVerified = false;
 
-    // Legal Policies Content
     const LEGAL_DOCS = {
       privacy: {
         title: "Privacy Policy — Spinzio™",
@@ -486,7 +481,6 @@
       document.getElementById("legal-modal").classList.add("hidden");
     }
 
-    // 3-Slide Hero Carousel + Dock
     let currentSlide = 0;
     const slides = document.querySelectorAll(".hero-slide");
     const pills = document.querySelectorAll(".slide-pill");
@@ -504,7 +498,6 @@
     function changeSlide(dir) { goToSlide(currentSlide + dir); }
     setInterval(() => changeSlide(1), 6000);
 
-    // Next 7 Days Date Options + Live Slot Capacity
     const PICKUP_SLOTS = [
       { id: "Morning (9 AM – 12 PM)", label: "Morning (9 AM – 12 PM)", capacity: 6, endHour: 12 },
       { id: "Afternoon (12 PM – 4 PM)", label: "Afternoon (12 PM – 4 PM)", capacity: 6, endHour: 16 },
@@ -596,139 +589,114 @@
       window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3400);
     }
 
-    // High-Accuracy GPS + BigDataCloud & Nominatim Reverse Geocoding + Map Verify Link
-    async function captureGPS(inputId) {
-      if (!navigator.geolocation) return showToast("GPS not supported on this device.");
-      const el = document.getElementById(inputId);
-      const statusEl = document.getElementById("gps-pin-status");
-      showToast("Getting precise GPS location...");
-      el.value = "Detecting exact area...";
-      if (statusEl) {
-        statusEl.classList.add("hidden");
-        statusEl.innerHTML = "";
-      }
+    // Google Places Autocomplete + Draggable Map Pin + GPS
+    let gMap, gMarker, gGeocoder, gMapsReady = false;
 
-      navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          const lat = pos.coords.latitude;
-          const lon = pos.coords.longitude;
-          const accuracy = Math.round(pos.coords.accuracy || 0);
-          const mapUrl = `https://www.google.com/maps?q=${lat},${lon}`;
-          el.dataset.mapUrl = mapUrl;
-
-          if (statusEl) {
-            statusEl.innerHTML = `✓ Pin saved (~${accuracy}m) • <a href="${mapUrl}" target="_blank" class="underline text-cyan-700 font-bold">Verify on Google Maps</a>`;
-            statusEl.classList.remove("hidden");
-          }
-
-          let foundAddress = "";
-
-          // Attempt 1: BigDataCloud client-side reverse geocode
-          try {
-            const bdcRes = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
-            const bdc = await bdcRes.json();
-            const bdcParts = [...new Set([bdc.locality, bdc.city, bdc.principalSubdivision, bdc.postcode].filter(Boolean))];
-            if (bdcParts.length > 0) foundAddress = bdcParts.join(", ");
-          } catch (e) {}
-
-          // Attempt 2: OpenStreetMap Nominatim (street/house detail if available)
-          try {
-            const nomRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`);
-            const data = await nomRes.json();
-            const a = data.address || {};
-            const nomParts = [...new Set([
-              a.house_number,
-              a.building || a.amenity,
-              a.road || a.pedestrian || a.residential,
-              a.neighbourhood || a.suburb || a.quarter || a.locality,
-              a.city || a.town || a.village,
-              a.postcode
-            ].filter(Boolean))];
-            if (nomParts.length >= 2) foundAddress = nomParts.join(", ");
-          } catch (e) {}
-
-          el.value = foundAddress || "Location pinned (type colony name)";
-          showToast(accuracy > 250 ? `Approx location (~${accuracy}m). Verify pin or add landmark.` : "Location pinned!");
-        },
-        (err) => {
-          el.value = "";
-          if (statusEl) statusEl.classList.add("hidden");
-          showToast(err.code === 1 ? "Location permission denied." : "Could not get GPS. Enter area manually.");
-        },
-        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
-      );
-    }
-
-    // Live Location Autocomplete Dropdown (Swiggy/Zomato style)
-    (function initLocationAutocomplete() {
+    function initSpinzioGoogleMaps() {
+      if (gMapsReady || !window.google || !google.maps || !google.maps.places) return;
       const inputEl = document.getElementById("web-location-name");
-      const listEl = document.getElementById("location-suggestions");
-      if (!inputEl || !listEl) return;
+      const mapDiv = document.getElementById("gmap-picker");
+      const tipEl = document.getElementById("gmap-tip");
+      const statusEl = document.getElementById("gps-pin-status");
+      if (!inputEl || !mapDiv) return;
 
-      let debounceTimer = null;
+      gMapsReady = true;
+      gGeocoder = new google.maps.Geocoder();
 
-      function hideSuggestions() {
-        listEl.classList.add("hidden");
-        listEl.innerHTML = "";
+      const autocomplete = new google.maps.places.Autocomplete(inputEl, {
+        componentRestrictions: { country: "in" },
+        fields: ["formatted_address", "geometry", "name"]
+      });
+
+      function updatePinData(lat, lng, labelText) {
+        const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=two-wheeler`;
+        const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+        inputEl.dataset.lat = Number(lat).toFixed(6);
+        inputEl.dataset.lng = Number(lng).toFixed(6);
+        inputEl.dataset.mapUrl = mapUrl;
+        inputEl.dataset.navUrl = navUrl;
+
+        if (labelText) inputEl.value = labelText;
+        if (statusEl) {
+          statusEl.innerHTML = `✓ Exact pin saved (${Number(lat).toFixed(5)}, ${Number(lng).toFixed(5)}) • <a href="${mapUrl}" target="_blank" class="underline text-cyan-700 font-bold">Verify on Map</a>`;
+          statusEl.classList.remove("hidden");
+        }
       }
 
-      inputEl.addEventListener("input", () => {
-        const q = inputEl.value.trim();
-        clearTimeout(debounceTimer);
-        if (q.length < 3) {
-          hideSuggestions();
-          return;
+      function showMapAt(lat, lng, labelText) {
+        mapDiv.classList.remove("hidden");
+        if (tipEl) tipEl.classList.remove("hidden");
+
+        const pos = { lat: Number(lat), lng: Number(lng) };
+        if (!gMap) {
+          gMap = new google.maps.Map(mapDiv, {
+            center: pos,
+            zoom: 17,
+            mapTypeControl: false,
+            streetViewControl: false
+          });
+          gMarker = new google.maps.Marker({
+            position: pos,
+            map: gMap,
+            draggable: true,
+            title: "Drag to exact pickup gate"
+          });
+
+          gMarker.addListener("dragend", () => {
+            const p = gMarker.getPosition();
+            updatePinData(p.lat(), p.lng(), "");
+            gGeocoder.geocode({ location: { lat: p.lat(), lng: p.lng() } }, (results, status) => {
+              if (status === "OK" && results[0]) {
+                inputEl.value = results[0].formatted_address;
+              }
+            });
+          });
+        } else {
+          gMap.setCenter(pos);
+          gMap.setZoom(17);
+          gMarker.setPosition(pos);
         }
 
-        debounceTimer = setTimeout(async () => {
-          try {
-            const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=in&limit=5&addressdetails=1&q=${encodeURIComponent(q)}`;
-            const res = await fetch(url, { headers: { Accept: "application/json" } });
-            const results = await res.json();
+        updatePinData(pos.lat, pos.lng, labelText);
+      }
 
-            if (!Array.isArray(results) || results.length === 0) {
-              hideSuggestions();
-              return;
-            }
+      autocomplete.addListener("place_changed", () => {
+        const place = autocomplete.getPlace();
+        if (!place.geometry || !place.geometry.location) return;
+        showMapAt(
+          place.geometry.location.lat(),
+          place.geometry.location.lng(),
+          place.formatted_address || place.name || ""
+        );
+      });
 
-            listEl.innerHTML = results.map((item, idx) => `
-              <button
-                type="button"
-                data-idx="${idx}"
-                class="w-full text-left px-3.5 py-2.5 hover:bg-cyan-50 text-slate-800 transition flex items-start gap-2"
-              >
-                <span class="text-cyan-600 font-bold mt-0.5">📍</span>
-                <span class="leading-snug">${item.display_name || ""}</span>
-              </button>
-            `).join("");
-
-            listEl.querySelectorAll("button").forEach((btn, idx) => {
-              btn.addEventListener("click", () => {
-                const chosen = results[idx];
-                inputEl.value = chosen.display_name || "";
-                if (chosen.lat && chosen.lon) {
-                  inputEl.dataset.mapUrl = `https://www.google.com/maps?q=${chosen.lat},${chosen.lon}`;
-                  const statusEl = document.getElementById("gps-pin-status");
-                  if (statusEl) {
-                    statusEl.innerHTML = `✓ Location selected • <a href="${inputEl.dataset.mapUrl}" target="_blank" class="underline text-cyan-700 font-bold">Verify on Google Maps</a>`;
-                    statusEl.classList.remove("hidden");
-                  }
-                }
-                hideSuggestions();
-              });
+      window.captureGPS = function () {
+        if (!navigator.geolocation) return showToast("GPS not supported on this device.");
+        showToast("Getting GPS location...");
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            showMapAt(lat, lng, "");
+            gGeocoder.geocode({ location: { lat, lng } }, (results, status) => {
+              if (status === "OK" && results[0]) {
+                inputEl.value = results[0].formatted_address;
+              }
             });
+            showToast("Pin placed! Drag if needed.");
+          },
+          (err) => showToast("GPS Error: " + err.message),
+          { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+        );
+      };
+    }
 
-            listEl.classList.remove("hidden");
-          } catch (err) {
-            hideSuggestions();
-          }
-        }, 350);
-      });
-
-      document.addEventListener("click", (e) => {
-        if (!inputEl.contains(e.target) && !listEl.contains(e.target)) hideSuggestions();
-      });
-    })();
+    const gmapPoll = setInterval(() => {
+      if (window.google && google.maps && google.maps.places) {
+        initSpinzioGoogleMaps();
+        clearInterval(gmapPoll);
+      }
+    }, 300);
 
     function resetOtpVerification() {
       window.isPhoneVerified = false;
@@ -784,12 +752,16 @@
         return showToast("Selected pickup slot is unavailable.");
       }
 
+      const locEl = document.getElementById("web-location-name");
       const pickupDate = document.getElementById("web-date").value;
       const slotLabel = slotSelect.value;
-      const areaName = document.getElementById("web-location-name").value.trim();
+      const areaName = locEl.value.trim();
       const streetAddr = document.getElementById("web-address").value.trim();
       const landmark = document.getElementById("web-landmark").value.trim();
-      const mapUrl = document.getElementById("web-location-name").dataset.mapUrl || "";
+      const lat = locEl.dataset.lat || "";
+      const lng = locEl.dataset.lng || "";
+      const mapUrl = locEl.dataset.mapUrl || "";
+      const navUrl = locEl.dataset.navUrl || mapUrl;
 
       const id = "SPZ-" + Math.floor(1000 + Math.random() * 9000);
       const order = {
@@ -798,7 +770,10 @@
         phone,
         service: document.getElementById("web-service").value,
         address: `${streetAddr}, Landmark: ${landmark} | Area: ${areaName}`,
+        lat,
+        lng,
         mapUrl,
+        navUrl,
         pickupDate,
         slot: slotLabel,
         speed: document.getElementById("web-speed").value,
@@ -820,8 +795,13 @@
       document.getElementById("track-input").value = id;
       renderTracker();
       e.target.reset();
-      const statusEl = document.getElementById("gps-pin-status");
-      if (statusEl) statusEl.classList.add("hidden");
+      delete locEl.dataset.lat;
+      delete locEl.dataset.lng;
+      delete locEl.dataset.mapUrl;
+      delete locEl.dataset.navUrl;
+      document.getElementById("gps-pin-status")?.classList.add("hidden");
+      document.getElementById("gmap-picker")?.classList.add("hidden");
+      document.getElementById("gmap-tip")?.classList.add("hidden");
       populateNextSevenDays();
       renderPickupSlots();
       resetOtpVerification();
