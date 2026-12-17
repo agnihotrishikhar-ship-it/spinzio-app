@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spinzio™ Admin Control Tower</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+
+  <div id="auth-gate" class="max-w-md mx-auto mt-10 bg-white p-6 rounded-2xl shadow-lg border border-slate-200">
+    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Spinzio™ Admin Access</span>
+    <h1 class="text-2xl font-extrabold mt-1">Admin Sign In</h1>
+    <p class="text-xs text-slate-500 mt-1">Step 1: Admin Email &amp; Password • Step 2: Mobile OTP</p>
+
+    <div class="mt-5 space-y-3">
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Admin Email</label>
+        <input id="adm-email" type="email" autocomplete="username" placeholder="admin@spinzio.in"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-slate-700" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+        <input id="adm-pass" type="password" autocomplete="current-password" placeholder="••••••••"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-slate-700" />
+      </div>
+      <button id="send-otp-btn" type="button" onclick="window.adminLogin && window.adminLogin()"
+        class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm">
+        Continue &amp; Send OTP
+      </button>
+    </div>
+
+    <div id="otp-box" class="hidden mt-4 pt-4 border-t border-slate-200 space-y-3">
+      <p id="otp-target-text" class="text-xs font-semibold text-slate-600"></p>
+      <div class="flex gap-2">
+        <input id="adm-otp" type="text" maxlength="6" inputmode="numeric" placeholder="6-digit OTP"
+          class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+        <button id="verify-otp-btn" type="button" onclick="window.adminVerifyOtp && window.adminVerifyOtp()"
+          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+          Verify OTP
+        </button>
+      </div>
+    </div>
+
+    <div id="adm-recaptcha" class="mt-3"></div>
+    <p id="auth-msg" class="text-xs font-semibold text-rose-600 mt-3 break-words"></p>
+  </div>
+
+  <div id="admin-app" class="hidden max-w-6xl mx-auto p-4 sm:p-6 space-y-6">
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <h2 id="a-name" class="text-lg font-extrabold">Admin</h2>
+          <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-[11px] font-extrabold uppercase">Admin Control Tower</span>
+        </div>
+        <p id="a-meta" class="text-xs text-slate-500 mt-0.5"></p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="manager.html" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">Floor Manager</a>
+        <a href="rider.html" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Rider App</a>
+        <button type="button" onclick="window.adminLogout()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <div id="kpi-grid" class="grid grid-cols-2 md:grid-cols-5 gap-3"></div>
+
+    <section class="space-y-3">
+      <h3 class="text-base font-extrabold text-slate-900">🛵 Riders &amp; Pickup/Missed Stats</h3>
+      <div id="riders-grid" class="grid md:grid-cols-3 gap-3"></div>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="text-base font-extrabold text-slate-900">📋 All Orders &amp; Floor Assignments</h3>
+      <div id="orders-grid" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getFirestore, collection, doc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD6DVp7vEboKpXV2wfIQbBGkZOZC8ra9MM",
+      authDomain: "spinzio-dab4d.firebaseapp.com",
+      projectId: "spinzio-dab4d",
+      storageBucket: "spinzio-dab4d.firebasestorage.app",
+      messagingSenderId: "724294041616",
+      appId: "1:724294041616:web:b722f07e7e9074053bca95",
+      measurementId: "G-2FLQW91TST"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let staffUid = null;
+    let admEmail = "";
+    let ridersCache = [];
+    let ordersCache = [];
+    let otpConfirmation = null;
+    let recaptchaVerifier = null;
+    let unsubOrders = null;
+    let unsubRiders = null;
+
+    const authMsg = document.getElementById("auth-msg");
+
+    window.adminLogin = async function () {
+      authMsg.textContent = "";
+      const email = document.getElementById("adm-email").value.trim();
+      const pass = document.getElementById("adm-pass").value;
+      const btn = document.getElementById("send-otp-btn");
+      if (!email || !pass) {
+        authMsg.textContent = "Email aur password daalein.";
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Sending OTP...";
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        staffUid = cred.user.uid;
+        admEmail = cred.user.email || email;
+        const sSnap = await getDoc(doc(db, "staffUsers", staffUid));
+        const phone = sSnap.exists() ? sSnap.data().phone : null;
+        if (!phone) {
+          authMsg.textContent = "Admin phone number staffUsers mein nahi mila.";
+          return;
+        }
+        if (!recaptchaVerifier) {
+          recaptchaVerifier = new RecaptchaVerifier(auth, "adm-recaptcha", { size: "invisible" });
+        }
+        otpConfirmation = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
+        document.getElementById("otp-box").classList.remove("hidden");
+        document.getElementById("otp-target-text").textContent = `OTP sent to ${phone}`;
+      } catch (err) {
+        authMsg.textContent = err.message || "Login failed.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Continue & Send OTP";
+      }
+    };
+
+    window.adminVerifyOtp = async function () {
+      authMsg.textContent = "";
+      const code = document.getElementById("adm-otp").value.trim();
+      try {
+        await otpConfirmation.confirm(code);
+        await startAdminApp();
+      } catch (err) {
+        authMsg.textContent = err.message || "Invalid OTP.";
+      }
+    };
+
+    async function startAdminApp() {
+      document.getElementById("auth-gate").classList.add("hidden");
+      document.getElementById("admin-app").classList.remove("hidden");
+      const sSnap = await getDoc(doc(db, "staffUsers", staffUid));
+      const sData = sSnap.exists() ? sSnap.data() : {};
+      document.getElementById("a-name").textContent = sData.name || admEmail;
+      document.getElementById("a-meta").textContent = `${sData.phone || ""} • ${admEmail}`;
+
+      unsubRiders = onSnapshot(collection(db, "riders"), (snap) => {
+        ridersCache = [];
+        snap.forEach(d => ridersCache.push({ id: d.id, ...d.data() }));
+        renderAll();
+      });
+
+      unsubOrders = onSnapshot(collection(db, "orders"), (snap) => {
+        ordersCache = [];
+        snap.forEach(d => ordersCache.push({ docId: d.id, ...d.data() }));
+        renderAll();
+      });
+    }
+
+    function renderAll() {
+      const total = ordersCache.length;
+      const open = ordersCache.filter(o => !o.assignedRiderId && o.status !== "Cancelled" && o.status !== "Delivered").length;
+      const delivered = ordersCache.filter(o => o.status === "Delivered").length;
+      const expressCount = ordersCache.filter(o => o.expressDelivery).length;
+      const grossValue = ordersCache.reduce((sum, o) => sum + Number(o.totalAmount || o.baseAmount || 0), 0);
+
+      document.getElementById("kpi-grid").innerHTML = `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-xs font-bold text-slate-500">Total Orders</p><p class="text-2xl font-extrabold mt-1">${total}</p></div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-xs font-bold text-slate-500">Open / Unassigned</p><p class="text-2xl font-extrabold text-amber-700 mt-1">${open}</p></div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-xs font-bold text-slate-500">Delivered</p><p class="text-2xl font-extrabold text-emerald-700 mt-1">${delivered}</p></div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-xs font-bold text-slate-500">Express (+50%)</p><p class="text-2xl font-extrabold text-indigo-700 mt-1">${expressCount}</p></div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-xs font-bold text-slate-500">Order Value</p><p class="text-2xl font-extrabold text-cyan-700 mt-1">₹${grossValue}</p></div>
+      `;
+
+      document.getElementById("riders-grid").innerHTML = ridersCache.map(r => `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200">
+          <p class="font-extrabold text-sm">${r.name || r.id}</p>
+          <p class="text-xs text-slate-500">${r.phone || ""} • ${r.vehicleNumber || r.vehiclenumber || ""}</p>
+          <p class="text-xs font-bold mt-2">
+            <span class="${r.active === false ? "text-slate-400" : "text-emerald-700"}">${r.active === false ? "○ Offline" : "● Online"}</span>
+            • Picked: ${r.completedPickups || 0} • Missed: ${r.missedPickups || 0}
+          </p>
+        </div>
+      `).join("");
+
+      document.getElementById("orders-grid").innerHTML = ordersCache.map(o => {
+        const jobs = o.floorJobs || {};
+        return `
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-2 shadow-sm">
+            <div class="flex justify-between items-center">
+              <span class="font-mono font-extrabold text-sm">${o.id || o.docId}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 text-[11px] font-extrabold">${o.status || "Pending"}</span>
+            </div>
+            <p class="text-xs font-bold">${o.customerName || "Customer"} • ${o.phone || ""} • ₹${o.totalAmount || o.baseAmount || 0}</p>
+            <p class="text-xs text-slate-600">${o.service || ""} ${o.expressDelivery ? "• ⚡ Express (+50%)" : ""} • Tags: ${o.itemCount || 0}</p>
+            <p class="text-xs text-slate-600">Pickup Rider: ${o.assignedRiderName || "—"} • Delivery Rider: ${o.deliveryRiderName || "—"}</p>
+            <p class="text-[11px] text-slate-500">Floor: Wash (${jobs.washerman || "—"}), Press (${jobs.pressman || "—"}), Dry (${jobs.dryCleaner || "—"})</p>
+            <select onchange="window.adminSetStatus('${o.docId}', this.value)" class="mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">
+              <option value="">Update Status...</option>
+              <option value="Picked Up">Picked Up</option>
+              <option value="In Wash / Process">In Wash / Process</option>
+              <option value="Ready for Delivery">Ready for Delivery</option>
+              <option value="Delivered">Delivered</option>
+            </select>
+          </div>`;
+      }).join("");
+    }
+
+    window.adminSetStatus = async function (docId, status) {
+      if (!status) return;
+      await updateDoc(doc(db, "orders", docId), { status, updatedAt: new Date().toISOString() });
+    };
+
+    window.adminLogout = async function () {
+      if (unsubOrders) unsubOrders();
+      if (unsubRiders) unsubRiders();
+      await signOut(auth);
+      location.reload();
+    };
+  </script>
+</body>
+</html>

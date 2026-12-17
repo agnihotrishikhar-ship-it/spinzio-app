@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spinzio™ Rider App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    @keyframes dutyPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+    }
+    .duty-flash { animation: dutyPulse 1.6s infinite; border-color: #f59e0b !important; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+
+  <div id="auth-gate" class="max-w-md mx-auto mt-10 bg-white p-6 rounded-2xl shadow-lg border border-slate-200">
+    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Spinzio™ Rider Portal</span>
+    <h1 class="text-2xl font-extrabold mt-1">Rider Sign In</h1>
+    <p class="text-xs text-slate-500 mt-1">Step 1: Email &amp; Password • Step 2: Mobile OTP</p>
+
+    <div class="mt-5 space-y-3">
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Rider Email</label>
+        <input id="rider-email" type="email" autocomplete="username" placeholder="rider1@spinzio.in"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+        <input id="rider-pass" type="password" autocomplete="current-password" placeholder="••••••••"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+      </div>
+      <button id="send-otp-btn" type="button" onclick="window.riderLogin && window.riderLogin()"
+        class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm">
+        Continue &amp; Send OTP
+      </button>
+    </div>
+
+    <div id="otp-box" class="hidden mt-4 pt-4 border-t border-slate-200 space-y-3">
+      <p id="otp-target-text" class="text-xs font-semibold text-slate-600"></p>
+      <div class="flex gap-2">
+        <input id="rider-otp" type="text" maxlength="6" inputmode="numeric" placeholder="6-digit OTP"
+          class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+        <button id="verify-otp-btn" type="button" onclick="window.riderVerifyOtp && window.riderVerifyOtp()"
+          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+          Verify OTP
+        </button>
+      </div>
+    </div>
+
+    <div id="rider-recaptcha" class="mt-3"></div>
+    <p id="auth-msg" class="text-xs font-semibold text-rose-600 mt-3 break-words"></p>
+  </div>
+
+  <div id="rider-app" class="hidden max-w-4xl mx-auto p-4 sm:p-6 space-y-6">
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <h2 id="r-name" class="text-lg font-extrabold">Rider</h2>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-extrabold uppercase">Rider App</span>
+        </div>
+        <p id="r-meta" class="text-xs text-slate-500 mt-0.5"></p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="toggle-online-btn" type="button" onclick="window.toggleRiderOnline()"
+          class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">
+          Online
+        </button>
+        <button type="button" onclick="window.riderLogout()"
+          class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <!-- Pick Up & Missed Counters Only -->
+    <div class="grid grid-cols-2 gap-3">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200">
+        <p class="text-xs font-bold text-slate-500">Order Pick Up</p>
+        <p id="stat-picked" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+      </div>
+      <div class="bg-white p-4 rounded-2xl border border-slate-200">
+        <p class="text-xs font-bold text-slate-500">Order Missed</p>
+        <p id="stat-missed" class="text-2xl font-extrabold text-rose-600 mt-1">0</p>
+      </div>
+    </div>
+
+    <!-- Open Pickup Duties -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-amber-800">⚡ Flashing Open Pickups</h3>
+        <span id="open-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-950">0 Open</span>
+      </div>
+      <div id="open-grid" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Active Pickups (Customer details visible before pickup; hidden after pickup) -->
+    <section class="space-y-3">
+      <h3 class="text-base font-extrabold text-slate-900">🛵 My Pickup Duties</h3>
+      <div id="pickup-grid" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Assigned Delivery Duties (Assigned by Floor Manager) -->
+    <section class="space-y-3">
+      <h3 class="text-base font-extrabold text-indigo-900">📦 Assigned Delivery Duties</h3>
+      <div id="delivery-grid" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getFirestore, collection, doc, getDoc, setDoc, onSnapshot, runTransaction, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD6DVp7vEboKpXV2wfIQbBGkZOZC8ra9MM",
+      authDomain: "spinzio-dab4d.firebaseapp.com",
+      projectId: "spinzio-dab4d",
+      storageBucket: "spinzio-dab4d.firebasestorage.app",
+      messagingSenderId: "724294041616",
+      appId: "1:724294041616:web:b722f07e7e9074053bca95",
+      measurementId: "G-2FLQW91TST"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let staffUid = null;
+    let currentUid = null;
+    let riderEmail = "";
+    let riderDocData = { active: true, completedPickups: 0, missedPickups: 0 };
+    let otpConfirmation = null;
+    let recaptchaVerifier = null;
+    let unsubOrders = null;
+    let unsubRider = null;
+
+    const authMsg = document.getElementById("auth-msg");
+
+    window.riderLogin = async function () {
+      authMsg.textContent = "";
+      const email = document.getElementById("rider-email").value.trim();
+      const pass = document.getElementById("rider-pass").value;
+      const btn = document.getElementById("send-otp-btn");
+      if (!email || !pass) {
+        authMsg.textContent = "Email aur password daalein.";
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Sending OTP...";
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        staffUid = cred.user.uid;
+        riderEmail = cred.user.email || email;
+        const sSnap = await getDoc(doc(db, "staffUsers", staffUid));
+        const phone = sSnap.exists() ? sSnap.data().phone : null;
+        if (!phone) {
+          authMsg.textContent = "Rider phone number staffUsers mein nahi mila.";
+          return;
+        }
+        if (!recaptchaVerifier) {
+          recaptchaVerifier = new RecaptchaVerifier(auth, "rider-recaptcha", { size: "invisible" });
+        }
+        otpConfirmation = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
+        document.getElementById("otp-box").classList.remove("hidden");
+        document.getElementById("otp-target-text").textContent = `OTP sent to ${phone}`;
+      } catch (err) {
+        authMsg.textContent = err.message || "Login failed.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Continue & Send OTP";
+      }
+    };
+
+    window.riderVerifyOtp = async function () {
+      authMsg.textContent = "";
+      const code = document.getElementById("rider-otp").value.trim();
+      try {
+        const res = await otpConfirmation.confirm(code);
+        currentUid = res?.user?.uid || auth.currentUser?.uid || staffUid;
+        await startRiderApp(currentUid);
+      } catch (err) {
+        authMsg.textContent = err.message || "Invalid OTP.";
+      }
+    };
+
+    async function startRiderApp(uid) {
+      document.getElementById("auth-gate").classList.add("hidden");
+      document.getElementById("rider-app").classList.remove("hidden");
+
+      const sSnap = await getDoc(doc(db, "staffUsers", staffUid));
+      const sData = sSnap.exists() ? sSnap.data() : {};
+      const rRef = doc(db, "riders", uid);
+      const rSnap = await getDoc(rRef);
+
+      if (!rSnap.exists()) {
+        await setDoc(rRef, {
+          name: sData.name || riderEmail,
+          phone: sData.phone || "",
+          vehicleNumber: sData.vehicleNumber || sData.vehiclenumber || "UP30-XX-XXXX",
+          active: true,
+          completedPickups: 0,
+          missedPickups: 0
+        });
+      }
+
+      unsubRider = onSnapshot(rRef, (snap) => {
+        riderDocData = snap.data() || {};
+        document.getElementById("r-name").textContent = riderDocData.name || sData.name || riderEmail;
+        document.getElementById("r-meta").textContent =
+          `${riderDocData.phone || ""} • Vehicle: ${riderDocData.vehicleNumber || riderDocData.vehiclenumber || ""}`;
+        document.getElementById("stat-picked").textContent = riderDocData.completedPickups || 0;
+        document.getElementById("stat-missed").textContent = riderDocData.missedPickups || 0;
+
+        const btn = document.getElementById("toggle-online-btn");
+        const isOnline = riderDocData.active !== false;
+        btn.textContent = isOnline ? "Online" : "Offline";
+        btn.className = isOnline
+          ? "px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold"
+          : "px-3.5 py-2 rounded-xl bg-slate-400 text-white text-xs font-extrabold";
+      });
+
+      unsubOrders = onSnapshot(collection(db, "orders"), (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ docId: d.id, ...d.data() }));
+        renderBoards(list, uid);
+      });
+    }
+
+    window.toggleRiderOnline = async function () {
+      if (!currentUid) return;
+      const nextActive = riderDocData.active === false ? true : false;
+      await setDoc(doc(db, "riders", currentUid), { active: nextActive }, { merge: true });
+    };
+
+    function buildNavUrl(o) {
+      if (o.navUrl) return o.navUrl;
+      if (o.lat && o.lng) return `https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}&travelmode=two-wheeler`;
+      return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(o.address || "Sandi Road Hardoi")}&travelmode=two-wheeler`;
+    }
+
+    function isPickupCompletedOrClosed(status) {
+      return ["Picked Up", "In Wash / Process", "Ready for Delivery", "Delivered", "Missed Pickup", "Cancelled"].includes(status);
+    }
+
+    function renderBoards(orders, uid) {
+      const openDuties = orders.filter(o => !o.assignedRiderId && o.status !== "Cancelled" && o.status !== "Delivered");
+      document.getElementById("open-count").textContent = `${openDuties.length} Open`;
+      document.getElementById("open-grid").innerHTML = openDuties.length
+        ? openDuties.map(o => `
+          <div class="duty-flash bg-amber-50 border-2 rounded-2xl p-4 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-mono font-extrabold text-sm">${o.id || o.docId}</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-extrabold">OPEN PICKUP</span>
+            </div>
+            <p class="font-bold text-sm">${o.customerName || "Customer"} • <a href="tel:${o.phone || ""}" class="text-cyan-700 underline">${o.phone || ""}</a></p>
+            <p class="text-xs text-slate-600">${o.address || ""}</p>
+            <div class="flex gap-2 pt-1">
+              <button onclick="window.acceptPickup('${o.docId}')" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Accept Pickup</button>
+              <a href="${buildNavUrl(o)}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Navigate</a>
+            </div>
+          </div>`).join("")
+        : `<p class="text-xs text-slate-500 bg-white p-4 rounded-xl border border-slate-200">Koi open pickup nahi hai.</p>`;
+
+      // Active/Past Pickup Duties for this rider: hide customer details once picked up
+      const myPickups = orders.filter(o => o.assignedRiderId === uid && o.status !== "Cancelled");
+      document.getElementById("pickup-grid").innerHTML = myPickups.length
+        ? myPickups.map(o => {
+            const hiddenAfterPickup = isPickupCompletedOrClosed(o.status);
+            return `
+              <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2 shadow-sm">
+                <div class="flex justify-between items-center">
+                  <span class="font-mono font-extrabold text-sm">${o.id || o.docId}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-cyan-50 text-cyan-800 text-[11px] font-extrabold">${o.status}</span>
+                </div>
+                ${hiddenAfterPickup
+                  ? `<p class="text-xs font-semibold text-slate-500">Customer details hidden after pickup • Order #${o.id || o.docId}</p>`
+                  : `
+                    <p class="font-bold text-sm">${o.customerName || "Customer"} • <a href="tel:${o.phone || ""}" class="text-cyan-700 underline">${o.phone || ""}</a></p>
+                    <p class="text-xs text-slate-600">${o.address || ""}</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                      <a href="${buildNavUrl(o)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-cyan-600 text-white text-xs font-extrabold">Navigate</a>
+                      <button onclick="window.markPickedUp('${o.docId}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Mark Picked Up</button>
+                      <button onclick="window.markMissedPickup('${o.docId}')" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">Missed</button>
+                    </div>
+                  `}
+              </div>`;
+          }).join("")
+        : `<p class="text-xs text-slate-500 bg-white p-4 rounded-xl border border-slate-200">Koi pickup duty nahi hai.</p>`;
+
+      // Assigned Delivery Duties: shown only when floor manager assigns deliveryRiderId to this rider
+      const myDeliveries = orders.filter(o => o.deliveryRiderId === uid && o.status !== "Delivered" && o.status !== "Cancelled");
+      document.getElementById("delivery-grid").innerHTML = myDeliveries.length
+        ? myDeliveries.map(o => `
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-mono font-extrabold text-sm">${o.id || o.docId}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-200 text-indigo-950 text-[11px] font-extrabold">DELIVERY ASSIGNED</span>
+            </div>
+            <p class="font-bold text-sm">${o.customerName || "Customer"} • <a href="tel:${o.phone || ""}" class="text-indigo-800 underline">${o.phone || ""}</a></p>
+            <p class="text-xs text-slate-700">${o.address || ""} • Items: ${o.itemCount || 0}</p>
+            <div class="flex gap-2 pt-1">
+              <a href="${buildNavUrl(o)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Navigate Delivery</a>
+              <button onclick="window.markDelivered('${o.docId}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Mark Delivered</button>
+            </div>
+          </div>`).join("")
+        : `<p class="text-xs text-slate-500 bg-white p-4 rounded-xl border border-slate-200">Abhi koi delivery assign nahi hui hai.</p>`;
+    }
+
+    window.acceptPickup = async function (orderDocId) {
+      const orderRef = doc(db, "orders", orderDocId);
+      try {
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(orderRef);
+          if (!snap.exists()) return;
+          if (snap.data().assignedRiderId && snap.data().assignedRiderId !== currentUid) {
+            throw new Error("Yeh duty doosre rider ne accept kar li hai.");
+          }
+          tx.update(orderRef, {
+            assignedRiderId: currentUid,
+            assignedRiderName: riderDocData.name || riderEmail,
+            status: "Rider Assigned",
+            updatedAt: new Date().toISOString()
+          });
+        });
+      } catch (e) {
+        alert(e.message);
+      }
+    };
+
+    window.markPickedUp = async function (orderDocId) {
+      const orderRef = doc(db, "orders", orderDocId);
+      const riderRef = doc(db, "riders", currentUid);
+      await runTransaction(db, async (tx) => {
+        const snap = await tx.get(orderRef);
+        if (!snap.exists() || snap.data().status === "Picked Up") return;
+        tx.update(orderRef, { status: "Picked Up", pickedUpAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
+        tx.set(riderRef, { completedPickups: increment(1) }, { merge: true });
+      });
+    };
+
+    window.markMissedPickup = async function (orderDocId) {
+      const orderRef = doc(db, "orders", orderDocId);
+      const riderRef = doc(db, "riders", currentUid);
+      await runTransaction(db, async (tx) => {
+        const snap = await tx.get(orderRef);
+        if (!snap.exists() || snap.data().status === "Missed Pickup") return;
+        tx.update(orderRef, { status: "Missed Pickup", missedAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
+        tx.set(riderRef, { missedPickups: increment(1) }, { merge: true });
+      });
+    };
+
+    window.markDelivered = async function (orderDocId) {
+      await setDoc(doc(db, "orders", orderDocId), {
+        status: "Delivered",
+        deliveredAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      }, { merge: true });
+    };
+
+    window.riderLogout = async function () {
+      if (unsubOrders) unsubOrders();
+      if (unsubRider) unsubRider();
+      await signOut(auth);
+      location.reload();
+    };
+  </script>
+</body>
+</html>
