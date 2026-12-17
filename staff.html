@@ -130,7 +130,8 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let currentUser = null;
+    let staffUid = null;
+    let staffEmailLoggedIn = "";
     let staffProfile = null;
     let riderProfile = null;
     let ridersCache = [];
@@ -151,14 +152,16 @@
 
       try {
         const cred = await signInWithEmailAndPassword(auth, email, pass);
-        const uid = cred.user.uid;
-        const sSnap = await getDoc(doc(db, "staffUsers", uid));
+        staffUid = cred.user.uid;
+        staffEmailLoggedIn = cred.user.email || email;
+
+        const sSnap = await getDoc(doc(db, "staffUsers", staffUid));
         if (!sSnap.exists()) {
           await signOut(auth);
-          authMsg.textContent = "Staff role record not found in staffUsers.";
+          authMsg.textContent = `Staff role record not found in staffUsers for UID: ${staffUid}`;
           return;
         }
-        staffProfile = { uid, ...sSnap.data() };
+        staffProfile = { uid: staffUid, ...sSnap.data() };
         if (!staffProfile.phone) {
           authMsg.textContent = "Registered phone number missing on staff profile.";
           return;
@@ -179,8 +182,7 @@
       authMsg.textContent = "";
       const code = document.getElementById("staff-otp").value.trim();
       try {
-        const res = await otpConfirmation.confirm(code);
-        currentUser = res.user;
+        await otpConfirmation.confirm(code);
         await mountPortal();
       } catch (err) {
         authMsg.textContent = "Invalid OTP. Please try again.";
@@ -191,8 +193,9 @@
       document.getElementById("auth-gate").classList.add("hidden");
       document.getElementById("portal-app").classList.remove("hidden");
 
-      const role = (staffProfile.role || "rider").toLowerCase();
-      document.getElementById("profile-name").textContent = staffProfile.name || currentUser.email;
+      const activeUid = staffUid || auth.currentUser?.uid;
+      const role = (staffProfile.role || "rider").toLowerCase().trim();
+      document.getElementById("profile-name").textContent = staffProfile.name || staffEmailLoggedIn;
       document.getElementById("profile-role").textContent = role;
       document.getElementById("profile-avatar").textContent = (staffProfile.name || "S").charAt(0).toUpperCase();
 
@@ -200,11 +203,11 @@
         document.getElementById("rider-section").classList.remove("hidden");
         document.getElementById("toggle-online-btn").classList.remove("hidden");
 
-        const riderRef = doc(db, "riders", currentUser.uid);
+        const riderRef = doc(db, "riders", activeUid);
         const rSnap = await getDoc(riderRef);
         if (!rSnap.exists()) {
           await setDoc(riderRef, {
-            name: staffProfile.name || currentUser.email,
+            name: staffProfile.name || staffEmailLoggedIn,
             phone: staffProfile.phone,
             vehicleNumber: staffProfile.vehicleNumber || "UP30-XX-XXXX",
             active: true,
@@ -228,7 +231,7 @@
           await setDoc(riderRef, { active: !riderProfile.active }, { merge: true });
         };
       } else {
-        document.getElementById("profile-meta").textContent = `${staffProfile.phone} • ${currentUser.email}`;
+        document.getElementById("profile-meta").textContent = `${staffProfile.phone} • ${staffEmailLoggedIn}`;
         if (role === "floor_manager") {
           document.getElementById("manager-section").classList.remove("hidden");
         }
@@ -253,9 +256,11 @@
           return tb - ta;
         });
         ordersCache = all;
-        if (role === "rider") renderRiderBoards(all);
+        if (role === "rider") renderRiderBoards(all, activeUid);
         if (role === "floor_manager" || role === "admin") renderManagerBoard(all);
         if (role === "admin") renderAdminView();
+      }, (err) => {
+        console.error("Orders listener error:", err);
       });
     }
 
@@ -268,14 +273,14 @@
       return `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=two-wheeler`;
     }
 
-    function renderRiderBoards(ordersList) {
+    function renderRiderBoards(ordersList, activeUid) {
       const openDuties = ordersList.filter(o =>
         !o.assignedRiderId &&
         o.status !== "Cancelled" &&
         o.status !== "Delivered"
       );
       const myDuties = ordersList.filter(o =>
-        o.assignedRiderId === currentUser.uid &&
+        o.assignedRiderId === activeUid &&
         o.status !== "Cancelled"
       );
 
@@ -387,18 +392,19 @@
     };
 
     window.acceptDuty = async function(orderDocId) {
+      const activeUid = staffUid || auth.currentUser?.uid;
       const orderRef = doc(db, "orders", orderDocId);
       try {
         await runTransaction(db, async (tx) => {
           const snap = await tx.get(orderRef);
           if (!snap.exists()) throw new Error("Order not found.");
           const data = snap.data();
-          if (data.assignedRiderId && data.assignedRiderId !== currentUser.uid) {
+          if (data.assignedRiderId && data.assignedRiderId !== activeUid) {
             throw new Error("Yeh duty doosre rider ne accept kar li hai!");
           }
           tx.update(orderRef, {
-            assignedRiderId: currentUser.uid,
-            assignedRiderName: riderProfile?.name || staffProfile?.name || currentUser.email,
+            assignedRiderId: activeUid,
+            assignedRiderName: riderProfile?.name || staffProfile?.name || staffEmailLoggedIn,
             status: "Rider Assigned",
             updatedAt: new Date().toISOString()
           });
@@ -409,8 +415,9 @@
     };
 
     window.markPickedUp = async function(orderDocId) {
+      const activeUid = staffUid || auth.currentUser?.uid;
       const orderRef = doc(db, "orders", orderDocId);
-      const riderRef = doc(db, "riders", currentUser.uid);
+      const riderRef = doc(db, "riders", activeUid);
       await runTransaction(db, async (tx) => {
         const snap = await tx.get(orderRef);
         if (!snap.exists()) return;
