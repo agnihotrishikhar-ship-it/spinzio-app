@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spinzio™ Operations, Floor &amp; Rider Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    @keyframes dutyPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+    }
+    .duty-flash { animation: dutyPulse 1.6s infinite; border-color: #f59e0b !important; }
+
+    /* 50mm x 25mm Thermal Label Print Styles */
+    @media print {
+      @page {
+        size: 50mm 25mm;
+        margin: 0;
+      }
+      body * {
+        visibility: hidden;
+      }
+      #print-label-sheet, #print-label-sheet * {
+        visibility: visible;
+      }
+      #print-label-sheet {
+        display: block !important;
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 50mm;
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+      }
+      .thermal-label {
+        width: 50mm;
+        height: 25mm;
+        padding: 1.5mm 2mm;
+        box-sizing: border-box;
+        page-break-after: always;
+        break-after: page;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+      .thermal-label:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+
+  <!-- Stage 1 & 2: Login (ID/Email + Password + OTP) -->
+  <div id="auth-gate" class="max-w-md mx-auto mt-10 bg-white p-6 rounded-2xl shadow-lg border border-slate-200">
+    <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-700">Spinzio™ Secure Access</span>
+    <h1 class="text-2xl font-extrabold mt-1">Staff, Manager &amp; Rider Sign In</h1>
+    <p class="text-xs text-slate-500 mt-1">Step 1: Login ID &amp; Password • Step 2: Mobile OTP</p>
+
+    <div id="cred-form" class="mt-5 space-y-3">
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Login ID (Staff Email)</label>
+        <input id="staff-email" type="email" autocomplete="username" placeholder="rider1@spinzio.in / manager@spinzio.in / admin@spinzio.in"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-cyan-500" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+        <input id="staff-pass" type="password" autocomplete="current-password" placeholder="••••••••"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-cyan-500" />
+      </div>
+      <button id="send-otp-btn" type="button" onclick="window.handleStaffLogin && window.handleStaffLogin()"
+        class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm">
+        Continue &amp; Send OTP
+      </button>
+    </div>
+
+    <div id="otp-box" class="hidden mt-4 pt-4 border-t border-slate-200 space-y-3">
+      <p id="otp-target-text" class="text-xs font-semibold text-slate-600"></p>
+      <div class="flex gap-2">
+        <input id="staff-otp" type="text" maxlength="6" inputmode="numeric" placeholder="6-digit OTP"
+          class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+        <button id="verify-otp-btn" type="button" onclick="window.handleVerifyOtp && window.handleVerifyOtp()"
+          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+          Verify OTP
+        </button>
+      </div>
+    </div>
+
+    <div id="staff-recaptcha" class="mt-3"></div>
+    <p id="auth-msg" class="text-xs font-semibold text-rose-600 mt-3 break-words"></p>
+  </div>
+
+  <!-- Portal Dashboard -->
+  <div id="portal-app" class="hidden max-w-6xl mx-auto p-4 sm:p-6 space-y-6">
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div id="profile-avatar" class="h-12 w-12 rounded-2xl bg-cyan-600 text-white font-extrabold flex items-center justify-center text-lg">S</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 id="profile-name" class="text-lg font-extrabold">User</h2>
+            <span id="profile-role" class="px-2.5 py-0.5 rounded-full bg-cyan-50 text-cyan-800 text-[11px] font-extrabold uppercase">role</span>
+          </div>
+          <p id="profile-meta" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="toggle-online-btn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">
+          Online (Receiving Flash)
+        </button>
+        <button id="logout-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Summary Cards -->
+    <section id="admin-section" class="hidden space-y-4">
+      <h3 class="text-lg font-extrabold text-slate-900">📊 Admin Overview</h3>
+      <div id="admin-stats" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+      <div id="admin-riders-list" class="grid md:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- Floor Manager Section -->
+    <section id="manager-section" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-indigo-900">🏭 Floor Manager — Live Orders, Tagging &amp; Dispatch</h3>
+        <span id="manager-order-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-900">0 Orders</span>
+      </div>
+
+      <!-- Barcode / QR Tag Studio (50mm x 25mm) -->
+      <div id="tag-studio" class="hidden bg-white border border-indigo-200 rounded-2xl p-4 space-y-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">Garment Tagging &amp; Barcode Studio</span>
+            <h4 id="tag-studio-order-title" class="text-base font-extrabold text-slate-900">Order Tags</h4>
+          </div>
+          <button type="button" onclick="window.closeTagStudio()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-700">
+            Close
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-end gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Garment / Item Count</label>
+            <input id="tag-item-count" type="number" min="1" max="100" value="4"
+              class="w-28 px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Code Format</label>
+            <select id="tag-code-mode" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+              <option value="barcode">1D Barcode (Code 128)</option>
+              <option value="qr">QR Code</option>
+            </select>
+          </div>
+          <button type="button" onclick="window.generateAndSaveTags()"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">
+            Save &amp; Generate Tags
+          </button>
+          <button id="print-labels-btn" type="button" onclick="window.printThermalLabels()" disabled
+            class="px-4 py-2 rounded-xl bg-slate-900 disabled:bg-slate-300 text-white text-xs font-extrabold">
+            Print 50×25mm Labels
+          </button>
+        </div>
+
+        <div id="tag-preview-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2"></div>
+      </div>
+
+      <div id="manager-orders-grid" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Rider Section -->
+    <section id="rider-section" class="hidden space-y-6">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold text-amber-800">⚡ Flashing Open Duties (First Accept Wins)</h3>
+          <span id="open-duty-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">0 Open</span>
+        </div>
+        <div id="open-duties-grid" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-lg font-extrabold text-slate-900">🛵 My Assigned &amp; Active Duties</h3>
+        <div id="my-duties-grid" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Hidden 50mm x 25mm Thermal Print Container -->
+  <div id="print-label-sheet" class="hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getFirestore, collection, doc, getDoc, setDoc, updateDoc, onSnapshot, runTransaction, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD6DVp7vEboKpXV2wfIQbBGkZOZC8ra9MM",
+      authDomain: "spinzio-dab4d.firebaseapp.com",
+      projectId: "spinzio-dab4d",
+      storageBucket: "spinzio-dab4d.firebasestorage.app",
+      messagingSenderId: "724294041616",
+      appId: "1:724294041616:web:b722f07e7e9074053bca95",
+      measurementId: "G-2FLQW91TST"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let staffUid = null;
+    let staffEmailLoggedIn = "";
+    let staffProfile = null;
+    let riderProfile = null;
+    let ridersCache = [];
+    let ordersCache = [];
+    let activeTagOrderDocId = null;
+    let otpConfirmation = null;
+    let recaptchaVerifier = null;
+    let unsubOrders = null;
+    let unsubRider = null;
+    let unsubAllRiders = null;
+
+    const authMsg = document.getElementById("auth-msg");
+
+    function showAuthError(err, fallback) {
+      console.error(fallback, err);
+      const code = err?.code ? `[${err.code}] ` : "";
+      authMsg.textContent = `${code}${err?.message || fallback}`;
+    }
+
+    async function getStaffDocById(id) {
+      if (!id) return null;
+      const snap = await getDoc(doc(db, "staffUsers", id));
+      return snap.exists() ? { uid: id, ...snap.data() } : null;
+    }
+
+    window.handleStaffLogin = async function () {
+      authMsg.textContent = "";
+      const email = document.getElementById("staff-email").value.trim();
+      const pass = document.getElementById("staff-pass").value;
+      const btn = document.getElementById("send-otp-btn");
+
+      if (!email || !pass) {
+        authMsg.textContent = "Please enter both email and password.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Checking Credentials & Sending OTP...";
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        staffUid = cred.user.uid;
+        staffEmailLoggedIn = cred.user.email || email;
+
+        staffProfile = await getStaffDocById(staffUid);
+        if (!staffProfile) {
+          await signOut(auth);
+          authMsg.textContent = `Staff role record not found in staffUsers for UID: ${staffUid}`;
+          return;
+        }
+        if (!staffProfile.phone) {
+          authMsg.textContent = "Registered phone number missing on staff profile.";
+          return;
+        }
+
+        if (!recaptchaVerifier) {
+          recaptchaVerifier = new RecaptchaVerifier(auth, "staff-recaptcha", { size: "invisible" });
+        }
+        otpConfirmation = await signInWithPhoneNumber(auth, staffProfile.phone, recaptchaVerifier);
+        document.getElementById("otp-box").classList.remove("hidden");
+        document.getElementById("otp-target-text").textContent = `OTP sent to ${staffProfile.phone}. Enter code to unlock portal:`;
+      } catch (err) {
+        showAuthError(err, "Login failed.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Continue & Send OTP";
+      }
+    };
+
+    window.handleVerifyOtp = async function () {
+      authMsg.textContent = "";
+      const code = document.getElementById("staff-otp").value.trim();
+      if (!otpConfirmation) {
+        authMsg.textContent = "Please click Continue & Send OTP first.";
+        return;
+      }
+      try {
+        const res = await otpConfirmation.confirm(code);
+        const phoneUid = res?.user?.uid || auth.currentUser?.uid;
+        if (!staffProfile) {
+          staffProfile = await getStaffDocById(staffUid) || await getStaffDocById(phoneUid);
+        }
+        await mountPortal(phoneUid || staffUid);
+      } catch (err) {
+        showAuthError(err, "Invalid OTP. Please try again.");
+      }
+    };
+
+    async function mountPortal(activeUid) {
+      document.getElementById("auth-gate").classList.add("hidden");
+      document.getElementById("portal-app").classList.remove("hidden");
+
+      const currentUid = activeUid || auth.currentUser?.uid || staffUid;
+      const role = (staffProfile?.role || "rider").toLowerCase().trim();
+      document.getElementById("profile-name").textContent = staffProfile?.name || staffEmailLoggedIn;
+      document.getElementById("profile-role").textContent = role;
+      document.getElementById("profile-avatar").textContent = (staffProfile?.name || staffEmailLoggedIn || "S").charAt(0).toUpperCase();
+
+      if (role === "rider") {
+        document.getElementById("rider-section").classList.remove("hidden");
+        document.getElementById("toggle-online-btn").classList.remove("hidden");
+
+        const riderRef = doc(db, "riders", currentUid);
+        const rSnap = await getDoc(riderRef);
+        const veh = staffProfile.vehicleNumber || staffProfile.vehiclenumber || "UP30-XX-XXXX";
+        if (!rSnap.exists()) {
+          await setDoc(riderRef, {
+            name: staffProfile.name || staffEmailLoggedIn,
+            phone: staffProfile.phone,
+            vehicleNumber: veh,
+            active: true,
+            completedPickups: 0
+          });
+        }
+
+        unsubRider = onSnapshot(riderRef, (snap) => {
+          riderProfile = { id: snap.id, ...snap.data() };
+          const vehicleDisp = riderProfile.vehicleNumber || riderProfile.vehiclenumber || veh;
+          document.getElementById("profile-meta").textContent =
+            `${riderProfile.phone || staffProfile.phone} • Vehicle: ${vehicleDisp} • Completed: ${riderProfile.completedPickups || 0}`;
+
+          const btn = document.getElementById("toggle-online-btn");
+          btn.textContent = riderProfile.active ? "Online (Receiving Flash)" : "Offline";
+          btn.className = riderProfile.active
+            ? "px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold"
+            : "px-3.5 py-2 rounded-xl bg-slate-400 text-white text-xs font-extrabold";
+        }, (err) => console.error("Rider listener error:", err));
+
+        document.getElementById("toggle-online-btn").onclick = async () => {
+          await setDoc(riderRef, { active: !riderProfile.active }, { merge: true });
+        };
+      } else {
+        document.getElementById("profile-meta").textContent = `${staffProfile.phone} • ${staffEmailLoggedIn}`;
+        if (role === "floor_manager" || role === "floor manager") {
+          document.getElementById("manager-section").classList.remove("hidden");
+        }
+        if (role === "admin") {
+          document.getElementById("admin-section").classList.remove("hidden");
+          document.getElementById("manager-section").classList.remove("hidden");
+          unsubAllRiders = onSnapshot(collection(db, "riders"), (snap) => {
+            ridersCache = [];
+            snap.forEach(d => ridersCache.push({ id: d.id, ...d.data() }));
+            renderAdminView();
+          }, (err) => console.error("All riders listener error:", err));
+        }
+      }
+
+      const qOrders = collection(db, "orders");
+      unsubOrders = onSnapshot(qOrders, (snap) => {
+        const all = [];
+        snap.forEach(d => all.push({ docId: d.id, ...d.data() }));
+        all.sort((a, b) => {
+          const ta = a.updatedAt?.toMillis ? a.updatedAt.toMillis() : Date.parse(a.updatedAt || 0) || 0;
+          const tb = b.updatedAt?.toMillis ? b.updatedAt.toMillis() : Date.parse(b.updatedAt || 0) || 0;
+          return tb - ta;
+        });
+        ordersCache = all;
+        if (role === "rider") renderRiderBoards(all, currentUid);
+        if (role === "floor_manager" || role === "floor manager" || role === "admin") renderManagerBoard(all);
+        if (role === "admin") renderAdminView();
+      }, (err) => {
+        console.error("Orders listener error:", err);
+      });
+    }
+
+    function buildNavUrl(order) {
+      if (order.navUrl) return order.navUrl;
+      if (order.lat && order.lng) {
+        return `https://www.google.com/maps/dir/?api=1&destination=${order.lat},${order.lng}&travelmode=two-wheeler`;
+      }
+      const dest = encodeURIComponent(order.address || "Sandi Road Hardoi");
+      return `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=two-wheeler`;
+    }
+
+    function renderRiderBoards(ordersList, activeUid) {
+      const openDuties = ordersList.filter(o =>
+        !o.assignedRiderId &&
+        o.status !== "Cancelled" &&
+        o.status !== "Delivered"
+      );
+      const myDuties = ordersList.filter(o =>
+        o.assignedRiderId === activeUid &&
+        o.status !== "Cancelled"
+      );
+
+      document.getElementById("open-duty-count").textContent = `${openDuties.length} Open`;
+      const openGrid = document.getElementById("open-duties-grid");
+      const myGrid = document.getElementById("my-duties-grid");
+
+      openGrid.innerHTML = openDuties.length
+        ? openDuties.map(o => `
+          <div class="duty-flash bg-amber-50 border-2 rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-extrabold text-sm">${o.id || o.docId}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[11px] font-extrabold">NEW DUTY FLASH</span>
+            </div>
+            <p class="font-bold text-slate-900">${o.customerName || "Customer"} • <a href="tel:${o.phone || ""}" class="text-cyan-700 underline">${o.phone || ""}</a></p>
+            <p class="text-xs text-slate-700">${o.service || "Laundry"} • ${o.pickupDate || ""} (${o.slot || ""})</p>
+            <p class="text-xs text-slate-600">${o.address || ""}</p>
+            <div class="flex gap-2 pt-1">
+              <button onclick="acceptDuty('${o.docId}')" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+                Accept Duty
+              </button>
+              <a href="${buildNavUrl(o)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold flex items-center">
+                Navigate
+              </a>
+            </div>
+          </div>`).join("")
+        : `<p class="text-xs text-slate-500 bg-white p-4 rounded-xl border border-slate-200">Koi unassigned duty flash nahi ho rahi.</p>`;
+
+      myGrid.innerHTML = myDuties.length
+        ? myDuties.map(o => `
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-extrabold text-sm">${o.id || o.docId}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-cyan-50 text-cyan-800 text-[11px] font-extrabold">${o.status}</span>
+            </div>
+            <p class="font-bold text-slate-900">${o.customerName || "Customer"} • <a href="tel:${o.phone || ""}" class="text-cyan-700 underline">${o.phone || ""}</a></p>
+            <p class="text-xs text-slate-600">${o.address || ""}</p>
+            <p class="text-xs font-semibold text-slate-500">Tags: ${o.itemCount || 0} pcs</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a href="${buildNavUrl(o)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold">
+                Navigate to Customer
+              </a>
+              <button onclick="scanTagForOrder('${o.docId}', '${o.id || o.docId}')" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">
+                Scan Tag / Order
+              </button>
+              ${o.status !== "Picked Up" && o.status !== "Delivered"
+                ? `<button onclick="markPickedUp('${o.docId}')" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Mark Picked Up</button>`
+                : ""}
+            </div>
+          </div>`).join("")
+        : `<p class="text-xs text-slate-500 bg-white p-4 rounded-xl border border-slate-200">Abhi koi duty aapko assign nahi hai.</p>`;
+    }
+
+    function renderManagerBoard(ordersList) {
+      document.getElementById("manager-order-count").textContent = `${ordersList.length} Orders`;
+      const grid = document.getElementById("manager-orders-grid");
+      grid.innerHTML = ordersList.length
+        ? ordersList.map(o => `
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-extrabold text-sm">${o.id || o.docId}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 text-[11px] font-extrabold">${o.status || "Pending"}</span>
+            </div>
+            <p class="font-bold text-slate-900">${o.customerName || "Customer"} • ${o.phone || ""}</p>
+            <p class="text-xs text-slate-600">${o.service || "Laundry"} • ${o.address || ""}</p>
+            <p class="text-xs font-semibold text-slate-700">Rider: ${o.assignedRiderName || "Unassigned"} • Tagged Items: ${o.itemCount || 0}</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <select onchange="updateOrderStatus('${o.docId}', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">
+                <option value="">Change Status...</option>
+                <option value="Picked Up">Picked Up</option>
+                <option value="In Wash / Process">In Wash / Process</option>
+                <option value="Ready for Delivery">Ready for Delivery</option>
+                <option value="Delivered">Delivered</option>
+              </select>
+              <button type="button" onclick="openTagStudio('${o.docId}')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">
+                Tags / Barcode
+              </button>
+              <a href="${buildNavUrl(o)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">
+                Map
+              </a>
+            </div>
+          </div>`).join("")
+        : `<p class="text-xs text-slate-500 bg-white p-4 rounded-xl border border-slate-200">Koi order nahi mila.</p>`;
+    }
+
+    function renderAdminView() {
+      const total = ordersCache.length;
+      const unassigned = ordersCache.filter(o => !o.assignedRiderId && o.status !== "Cancelled" && o.status !== "Delivered").length;
+      const delivered = ordersCache.filter(o => o.status === "Delivered").length;
+      const activeRiders = ridersCache.filter(r => r.active).length;
+
+      document.getElementById("admin-stats").innerHTML = `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-xs text-slate-500 font-bold">Total Orders</p><p class="text-2xl font-extrabold mt-1">${total}</p></div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-xs text-slate-500 font-bold">Open / Unassigned</p><p class="text-2xl font-extrabold text-amber-700 mt-1">${unassigned}</p></div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-xs text-slate-500 font-bold">Delivered</p><p class="text-2xl font-extrabold text-emerald-700 mt-1">${delivered}</p></div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-xs text-slate-500 font-bold">Active Riders</p><p class="text-2xl font-extrabold text-cyan-700 mt-1">${activeRiders}/${ridersCache.length}</p></div>
+      `;
+
+      document.getElementById("admin-riders-list").innerHTML = ridersCache.map(r => `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200">
+          <p class="font-extrabold text-sm">${r.name || r.id}</p>
+          <p class="text-xs text-slate-500 mt-0.5">${r.phone || ""} • ${r.vehicleNumber || r.vehiclenumber || ""}</p>
+          <p class="text-xs font-bold mt-2 ${r.active ? "text-emerald-700" : "text-slate-400"}">
+            ${r.active ? "● Online" : "○ Offline"} • Completed: ${r.completedPickups || 0}
+          </p>
+        </div>
+      `).join("");
+    }
+
+    // Floor Manager Tag & Barcode Studio
+    window.openTagStudio = function(orderDocId) {
+      const order = ordersCache.find(o => o.docId === orderDocId);
+      if (!order) return;
+      activeTagOrderDocId = orderDocId;
+      document.getElementById("tag-studio").classList.remove("hidden");
+      document.getElementById("tag-studio-order-title").textContent =
+        `${order.id || order.docId} • ${order.customerName || "Customer"} (${order.service || "Laundry"})`;
+      document.getElementById("tag-item-count").value = order.itemCount || 4;
+      renderTagCodes(order, order.tags || buildTagList(order.id || order.docId, order.itemCount || 4, order.service || "Laundry"));
+      document.getElementById("print-labels-btn").disabled = !(order.tags && order.tags.length);
+    };
+
+    window.closeTagStudio = function() {
+      activeTagOrderDocId = null;
+      document.getElementById("tag-studio").classList.add("hidden");
+    };
+
+    function buildTagList(orderCode, count, service) {
+      const cleanPrefix = String(orderCode || "SPZ").replace(/[^A-Za-z0-9-]/g, "");
+      const list = [];
+      for (let i = 1; i <= count; i++) {
+        const idx = String(i).padStart(2, "0");
+        list.push({
+          tagCode: `${cleanPrefix}-${idx}`,
+          service: service || "Laundry",
+          status: "Tagged"
+        });
+      }
+      return list;
+    }
+
+    function renderTagCodes(order, tags) {
+      const mode = document.getElementById("tag-code-mode").value;
+      const previewGrid = document.getElementById("tag-preview-grid");
+      const printSheet = document.getElementById("print-label-sheet");
+
+      previewGrid.innerHTML = "";
+      printSheet.innerHTML = "";
+
+      tags.forEach((t, i) => {
+        const card = document.createElement("div");
+        card.className = "border border-slate-200 rounded-xl p-2.5 bg-slate-50 flex flex-col items-center justify-between text-center";
+        const codeId = `preview-code-${i}`;
+        card.innerHTML = `
+          <span class="text-[10px] font-extrabold text-slate-500">${order.id || order.docId} • ${t.service}</span>
+          <div id="${codeId}" class="my-1 flex items-center justify-center"></div>
+          <span class="font-mono text-xs font-extrabold text-slate-900">${t.tagCode}</span>
+        `;
+        previewGrid.appendChild(card);
+
+        const labelDiv = document.createElement("div");
+        labelDiv.className = "thermal-label";
+        const printCodeId = `print-code-${i}`;
+        labelDiv.innerHTML = `
+          <div style="font-size:7pt;font-weight:800;line-height:1.1;display:flex;justify-content:space-between;">
+            <span>SPINZIO • ${order.id || order.docId}</span>
+            <span>${i + 1}/${tags.length}</span>
+          </div>
+          <div id="${printCodeId}" style="display:flex;justify-content:center;align-items:center;margin:0.5mm 0;"></div>
+          <div style="font-size:6.5pt;font-weight:700;line-height:1.1;text-align:center;">
+            ${t.tagCode} • ${t.service}
+          </div>
+        `;
+        printSheet.appendChild(labelDiv);
+
+        if (mode === "qr" && window.QRCode) {
+          new QRCode(document.getElementById(codeId), { text: t.tagCode, width: 64, height: 64 });
+          new QRCode(document.getElementById(printCodeId), { text: t.tagCode, width: 48, height: 48 });
+        } else if (window.JsBarcode) {
+          const prevSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          document.getElementById(codeId).appendChild(prevSvg);
+          JsBarcode(prevSvg, t.tagCode, { format: "CODE128", width: 1.3, height: 34, displayValue: false, margin: 0 });
+
+          const printSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          document.getElementById(printCodeId).appendChild(printSvg);
+          JsBarcode(printSvg, t.tagCode, { format: "CODE128", width: 1.1, height: 28, displayValue: false, margin: 0 });
+        }
+      });
+    }
+
+    window.generateAndSaveTags = async function() {
+      if (!activeTagOrderDocId) return;
+      const order = ordersCache.find(o => o.docId === activeTagOrderDocId);
+      if (!order) return;
+
+      const count = Math.max(1, Math.min(100, parseInt(document.getElementById("tag-item-count").value, 10) || 1));
+      const tags = buildTagList(order.id || order.docId, count, order.service || "Laundry");
+
+      await updateDoc(doc(db, "orders", activeTagOrderDocId), {
+        itemCount: count,
+        tags,
+        taggedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      });
+
+      renderTagCodes(order, tags);
+      document.getElementById("print-labels-btn").disabled = false;
+    };
+
+    window.printThermalLabels = function() {
+      if (!activeTagOrderDocId) return;
+      const order = ordersCache.find(o => o.docId === activeTagOrderDocId);
+      const count = Math.max(1, Math.min(100, parseInt(document.getElementById("tag-item-count").value, 10) || 1));
+      const tags = (order?.tags && order.tags.length === count)
+        ? order.tags
+        : buildTagList(order?.id || activeTagOrderDocId, count, order?.service || "Laundry");
+      renderTagCodes(order || { id: activeTagOrderDocId }, tags);
+      window.print();
+    };
+
+    // Rider Tag / Order Scan Helper
+    window.scanTagForOrder = async function(orderDocId, expectedOrderId) {
+      const entered = prompt(`Scan/Enter Garment Tag or Order ID for ${expectedOrderId}:`);
+      if (!entered) return;
+      const clean = entered.trim();
+      const order = ordersCache.find(o => o.docId === orderDocId);
+      const tagMatch = Array.isArray(order?.tags) && order.tags.some(t => t.tagCode.toLowerCase() === clean.toLowerCase());
+      const orderMatch = clean.toLowerCase() === String(expectedOrderId).toLowerCase() || clean.toLowerCase() === orderDocId.toLowerCase();
+
+      if (tagMatch || orderMatch) {
+        alert(`Verified: "${clean}" matches ${expectedOrderId}.`);
+      } else {
+        alert(`Warning: "${clean}" did not match ${expectedOrderId} tags.`);
+      }
+    };
+
+    window.updateOrderStatus = async function(orderDocId, nextStatus) {
+      if (!nextStatus) return;
+      await updateDoc(doc(db, "orders", orderDocId), {
+        status: nextStatus,
+        updatedAt: new Date().toISOString()
+      });
+    };
+
+    window.acceptDuty = async function(orderDocId) {
+      const activeUid = auth.currentUser?.uid || staffUid;
+      const orderRef = doc(db, "orders", orderDocId);
+      try {
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(orderRef);
+          if (!snap.exists()) throw new Error("Order not found.");
+          const data = snap.data();
+          if (data.assignedRiderId && data.assignedRiderId !== activeUid) {
+            throw new Error("Yeh duty doosre rider ne accept kar li hai!");
+          }
+          tx.update(orderRef, {
+            assignedRiderId: activeUid,
+            assignedRiderName: riderProfile?.name || staffProfile?.name || staffEmailLoggedIn,
+            status: "Rider Assigned",
+            updatedAt: new Date().toISOString()
+          });
+        });
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    window.markPickedUp = async function(orderDocId) {
+      const activeUid = auth.currentUser?.uid || staffUid;
+      const orderRef = doc(db, "orders", orderDocId);
+      const riderRef = doc(db, "riders", activeUid);
+      await runTransaction(db, async (tx) => {
+        const snap = await tx.get(orderRef);
+        if (!snap.exists()) return;
+        const prevStatus = snap.data().status;
+        tx.update(orderRef, {
+          status: "Picked Up",
+          updatedAt: new Date().toISOString()
+        });
+        if (prevStatus !== "Picked Up") {
+          tx.set(riderRef, { completedPickups: increment(1) }, { merge: true });
+        }
+      });
+    };
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      if (unsubOrders) unsubOrders();
+      if (unsubRider) unsubRider();
+      if (unsubAllRiders) unsubAllRiders();
+      await signOut(auth);
+      location.reload();
+    });
+  </script>
+</body>
+</html>
