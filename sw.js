@@ -1,4 +1,4 @@
-const CACHE_NAME = "spinzio-v1";
+const CACHE_NAME = "spinzio-v3";
 const CORE_ASSETS = ["/", "/index.html", "/manifest.json"];
 
 self.addEventListener("install", (event) => {
