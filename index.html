@@ -130,7 +130,7 @@
         </div>
       </div>
 
-      <!-- Right: Quick Booking Form with 10-Digit Blocker + Firebase Phone OTP + GPS + Separate Landmark + 7-Day Date & Live Slots -->
+      <!-- Right: Quick Booking Form with OTP + Live Autocomplete + GPS + Separate Landmark + 7-Day Live Slots -->
       <div id="book-pickup" class="md:col-span-5 bg-white text-slate-900 rounded-2xl p-6 shadow-2xl border border-slate-100">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -191,7 +191,7 @@
             </div>
           </div>
 
-          <!-- Area Name + House/Street + Separate Landmark -->
+          <!-- Area / Locality with Live Autocomplete + High-Accuracy GPS + Pin Verify -->
           <div class="space-y-2.5">
             <div>
               <div class="flex items-center justify-between mb-1">
@@ -201,10 +201,18 @@
               <input
                 type="text"
                 id="web-location-name"
+                autocomplete="off"
                 required
-                placeholder="e.g., Sandi Road, Hardoi (or tap Use Current Location)"
+                placeholder="Type area (e.g., Sandi Road, Hardoi)"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-cyan-500 outline-none"
               />
+              <div class="relative">
+                <div
+                  id="location-suggestions"
+                  class="hidden absolute left-0 right-0 top-1 z-50 bg-white border border-slate-300 rounded-xl shadow-xl max-h-52 overflow-y-auto divide-y divide-slate-100 text-xs"
+                ></div>
+              </div>
+              <p id="gps-pin-status" class="text-[11px] font-semibold text-emerald-700 mt-1 hidden"></p>
             </div>
 
             <div>
@@ -270,8 +278,8 @@
   <section class="bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
       <div><p class="text-lg font-extrabold text-cyan-700">Soft Water</p><p class="text-xs text-slate-500">Protects fabric color &amp; life</p></div>
-      <div><p class="text-lg font-extrabold text-cyan-700">100% Individual</p><p class="text-xs text-slate-500">No mixing of customer clothes</p></div>
-      <div><p class="text-lg font-extrabold text-cyan-700">Barcode Tagged</p><p class="text-xs text-slate-500">Zero garment loss tracking</p></div>
+      <div><p class="text-lg font-extrabold text-cyan-700">Individual Wash</p><p class="text-xs text-slate-500">No mixing of customer clothes</p></div>
+      <div><p class="text-lg font-extrabold text-cyan-700">Barcode Tagged</p><p class="text-xs text-slate-500">Proper garment tracking</p></div>
       <div><p class="text-lg font-extrabold text-cyan-700">48-Hr Delivery</p><p class="text-xs text-slate-500">24-Hr Express available</p></div>
     </div>
   </section>
@@ -379,7 +387,7 @@
       </details>
       <details class="bg-white rounded-xl border border-slate-200 p-4 cursor-pointer">
         <summary class="font-bold text-sm flex justify-between items-center">How long does standard delivery take? <span class="text-cyan-600">+</span></summary>
-        <p class="text-xs text-slate-600 mt-2">Standard turnaround is 48 hours for laundry and 3–4 days for heavy dry cleaning. Express 24-hour delivery is available at 2x the standard rate.</p>
+        <p class="text-xs text-slate-600 mt-2">Standard turnaround is usually 48 hours for laundry and 3–4 days for heavy dry cleaning. Express 24-hour delivery is available at 2x the standard rate.</p>
       </details>
     </div>
   </section>
@@ -424,7 +432,7 @@
     </div>
   </footer>
 
-  <!-- Floating WhatsApp / Support Button -->
+  <!-- Floating Book Button -->
   <a href="#book-pickup" title="Book Pickup" class="fixed bottom-5 right-5 z-40 h-12 px-4 rounded-full bg-cyan-600 hover:bg-cyan-700 text-white font-extrabold text-xs shadow-xl flex items-center gap-2 transition">
     <span>🧺 Book Now</span>
   </a>
@@ -451,19 +459,19 @@
         title: "Privacy Policy — Spinzio™",
         body: `<p><strong>Information We Collect:</strong> When you book a pickup, we collect your name, 10-digit mobile number (verified via Firebase Phone Auth OTP), pickup area, address, and landmark.</p>
                <p><strong>How We Use It:</strong> Your details are used solely to schedule pickups, process orders, coordinate riders, and share live order status updates.</p>
-               <p><strong>Data Security:</strong> Data is stored securely on Google Firebase Cloud Firestore. We do not sell or share your personal details with third-party advertisers.</p>`
+               <p><strong>Data Security:</strong> Data is stored on Google Firebase Cloud Firestore. We do not sell or share your personal details with third-party advertisers.</p>`
       },
       terms: {
         title: "Terms & Conditions — Spinzio™",
         body: `<p><strong>Garment Inspection:</strong> Customers are requested to check pockets and inform us of color-bleeding garments or delicate trims before handover.</p>
-               <p><strong>Stain Removal:</strong> We use professional spotting chemicals, though 100% stain removal cannot be guaranteed on old or set-in stains.</p>
-               <p><strong>Liability &amp; Unclaimed Items:</strong> Any claim for damage or loss must be reported within 24 hours of delivery. Liability is generally limited up to 5× the processing charge of the specific garment. Unclaimed garments are held for up to 30 days.</p>`
+               <p><strong>Stain Removal:</strong> We use professional spotting chemicals, though complete stain removal cannot be assured on old or set-in stains.</p>
+               <p><strong>Liability &amp; Unclaimed Items:</strong> Any claim for damage or loss must be reported within 24 hours of delivery. Liability is typically limited up to 5× the processing charge of the specific garment. Unclaimed garments are held for up to 30 days.</p>`
       },
       refund: {
         title: "Cancellation & Refund Policy — Spinzio™",
         body: `<p><strong>Cancellations:</strong> Pickup bookings can be cancelled free of charge before the rider is dispatched.</p>
-               <p><strong>Re-wash Guarantee:</strong> If you are not satisfied with cleaning or pressing quality, report it within 24 hours of delivery for a free re-process.</p>
-               <p><strong>Refunds:</strong> Approved refunds for prepaid orders are issued within 5–7 working days to the original payment mode.</p>`
+               <p><strong>Re-wash Support:</strong> If you are not satisfied with cleaning or pressing quality, report it within 24 hours of delivery for a free re-process.</p>
+               <p><strong>Refunds:</strong> Approved refunds for prepaid orders are typically issued within 5–7 working days to the original payment mode.</p>`
       }
     };
 
@@ -588,46 +596,139 @@
       window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3400);
     }
 
-    // High-Accuracy GPS + Street/Locality Name
+    // High-Accuracy GPS + BigDataCloud & Nominatim Reverse Geocoding + Map Verify Link
     async function captureGPS(inputId) {
       if (!navigator.geolocation) return showToast("GPS not supported on this device.");
       const el = document.getElementById(inputId);
+      const statusEl = document.getElementById("gps-pin-status");
       showToast("Getting precise GPS location...");
       el.value = "Detecting exact area...";
+      if (statusEl) {
+        statusEl.classList.add("hidden");
+        statusEl.innerHTML = "";
+      }
 
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
           const lat = pos.coords.latitude;
           const lon = pos.coords.longitude;
           const accuracy = Math.round(pos.coords.accuracy || 0);
-          el.dataset.mapUrl = `https://www.google.com/maps?q=${lat},${lon}`;
+          const mapUrl = `https://www.google.com/maps?q=${lat},${lon}`;
+          el.dataset.mapUrl = mapUrl;
 
+          if (statusEl) {
+            statusEl.innerHTML = `✓ Pin saved (~${accuracy}m) • <a href="${mapUrl}" target="_blank" class="underline text-cyan-700 font-bold">Verify on Google Maps</a>`;
+            statusEl.classList.remove("hidden");
+          }
+
+          let foundAddress = "";
+
+          // Attempt 1: BigDataCloud client-side reverse geocode
           try {
-            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`);
-            const data = await res.json();
+            const bdcRes = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
+            const bdc = await bdcRes.json();
+            const bdcParts = [...new Set([bdc.locality, bdc.city, bdc.principalSubdivision, bdc.postcode].filter(Boolean))];
+            if (bdcParts.length > 0) foundAddress = bdcParts.join(", ");
+          } catch (e) {}
+
+          // Attempt 2: OpenStreetMap Nominatim (street/house detail if available)
+          try {
+            const nomRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`);
+            const data = await nomRes.json();
             const a = data.address || {};
-            const parts = [...new Set([
+            const nomParts = [...new Set([
               a.house_number,
               a.building || a.amenity,
               a.road || a.pedestrian || a.residential,
               a.neighbourhood || a.suburb || a.quarter || a.locality,
-              a.city || a.town || a.village || a.county,
+              a.city || a.town || a.village,
               a.postcode
             ].filter(Boolean))];
-            el.value = parts.length > 0 ? parts.join(", ") : (data.display_name || "Location pinned");
-            showToast(accuracy > 250 ? `Approx location (~${accuracy}m). Please add landmark.` : "Exact area detected!");
-          } catch (err) {
-            el.value = "";
-            showToast("Could not fetch address name. Please type area manually.");
-          }
+            if (nomParts.length >= 2) foundAddress = nomParts.join(", ");
+          } catch (e) {}
+
+          el.value = foundAddress || "Location pinned (type colony name)";
+          showToast(accuracy > 250 ? `Approx location (~${accuracy}m). Verify pin or add landmark.` : "Location pinned!");
         },
         (err) => {
           el.value = "";
+          if (statusEl) statusEl.classList.add("hidden");
           showToast(err.code === 1 ? "Location permission denied." : "Could not get GPS. Enter area manually.");
         },
-        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
       );
     }
+
+    // Live Location Autocomplete Dropdown (Swiggy/Zomato style)
+    (function initLocationAutocomplete() {
+      const inputEl = document.getElementById("web-location-name");
+      const listEl = document.getElementById("location-suggestions");
+      if (!inputEl || !listEl) return;
+
+      let debounceTimer = null;
+
+      function hideSuggestions() {
+        listEl.classList.add("hidden");
+        listEl.innerHTML = "";
+      }
+
+      inputEl.addEventListener("input", () => {
+        const q = inputEl.value.trim();
+        clearTimeout(debounceTimer);
+        if (q.length < 3) {
+          hideSuggestions();
+          return;
+        }
+
+        debounceTimer = setTimeout(async () => {
+          try {
+            const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=in&limit=5&addressdetails=1&q=${encodeURIComponent(q)}`;
+            const res = await fetch(url, { headers: { Accept: "application/json" } });
+            const results = await res.json();
+
+            if (!Array.isArray(results) || results.length === 0) {
+              hideSuggestions();
+              return;
+            }
+
+            listEl.innerHTML = results.map((item, idx) => `
+              <button
+                type="button"
+                data-idx="${idx}"
+                class="w-full text-left px-3.5 py-2.5 hover:bg-cyan-50 text-slate-800 transition flex items-start gap-2"
+              >
+                <span class="text-cyan-600 font-bold mt-0.5">📍</span>
+                <span class="leading-snug">${item.display_name || ""}</span>
+              </button>
+            `).join("");
+
+            listEl.querySelectorAll("button").forEach((btn, idx) => {
+              btn.addEventListener("click", () => {
+                const chosen = results[idx];
+                inputEl.value = chosen.display_name || "";
+                if (chosen.lat && chosen.lon) {
+                  inputEl.dataset.mapUrl = `https://www.google.com/maps?q=${chosen.lat},${chosen.lon}`;
+                  const statusEl = document.getElementById("gps-pin-status");
+                  if (statusEl) {
+                    statusEl.innerHTML = `✓ Location selected • <a href="${inputEl.dataset.mapUrl}" target="_blank" class="underline text-cyan-700 font-bold">Verify on Google Maps</a>`;
+                    statusEl.classList.remove("hidden");
+                  }
+                }
+                hideSuggestions();
+              });
+            });
+
+            listEl.classList.remove("hidden");
+          } catch (err) {
+            hideSuggestions();
+          }
+        }, 350);
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!inputEl.contains(e.target) && !listEl.contains(e.target)) hideSuggestions();
+      });
+    })();
 
     function resetOtpVerification() {
       window.isPhoneVerified = false;
@@ -719,6 +820,8 @@
       document.getElementById("track-input").value = id;
       renderTracker();
       e.target.reset();
+      const statusEl = document.getElementById("gps-pin-status");
+      if (statusEl) statusEl.classList.add("hidden");
       populateNextSevenDays();
       renderPickupSlots();
       resetOtpVerification();
