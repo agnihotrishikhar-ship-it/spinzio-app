@@ -3,892 +3,463 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spinzio™ — Care in Every Spin | Laundry &amp; Dry Cleaning in Hardoi</title>
-  <meta name="description" content="Spinzio provides hygienic laundry, steam ironing, dry cleaning, shoe spa, and blanket/curtain cleaning with free doorstep pickup & delivery on Sandi Road, Hardoi. Flat 20% OFF on 1st order." />
-  <meta name="keywords" content="laundry in Hardoi, dry cleaning Hardoi, Spinzio, steam iron Hardoi, Sandi Road laundry, shoe cleaning Hardoi" />
-  <meta name="author" content="Spinzio™" />
-  <meta name="theme-color" content="#0891b2" />
-
-  <!-- Open Graph / WhatsApp Share Preview -->
-  <meta property="og:title" content="Spinzio™ — Laundry & Dry Cleaning in Hardoi" />
-  <meta property="og:description" content="Book doorstep pickup in 30 seconds. Wash & Fold, Steam Iron, Luxury Dry Cleaning & Shoe Spa. Flat 20% OFF on your first order!" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://spinzio.in/" />
-
-  <!-- PWA Manifest & Icons -->
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="apple-touch-icon" href="https://dummyimage.com/192x192/0891b2/ffffff.png&text=S" />
-
+  <title>Spinzio — Laundry & Dry Cleaning in Hardoi | Sandi Road</title>
+  <meta name="description" content="Spinzio offers doorstep laundry, steam ironing, and dry cleaning on Sandi Road, Hardoi. Book pickup online with live slot availability." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Google Maps JavaScript API + Places -->
-  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDj7BKDyLu-iq80idIghOYfZ1mFGReSGIQ&libraries=places" async defer></script>
-  <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-    .glass { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); }
-    .hero-slide { display: none; }
-    .hero-slide.active { display: block; animation: fadeIn 0.4s ease; }
-    @keyframes fadeIn { from { opacity: 0.35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-    details summary::-webkit-details-marker { display: none; }
-    .pac-container { z-index: 9999 !important; border-radius: 12px; font-family: 'Plus Jakarta Sans', sans-serif; }
-  </style>
+
+  <!-- Google Maps JavaScript API (Places API New compatible) -->
+  <script>
+    (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
+      key: "AIzaSyDj7BKDyLu-iq80idIghOYfZ1mFGReSGIQ",
+      v: "weekly"
+    });
+  </script>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased">
+<body class="bg-slate-50 text-slate-800 antialiased">
 
-  <!-- Toast Banner -->
-  <div id="spinzio-toast" class="fixed bottom-20 right-5 z-[100] hidden max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 text-xs sm:text-sm font-semibold shadow-2xl border border-slate-700"></div>
-
-  <!-- Header -->
-  <header class="glass border-b border-slate-200 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3">
-        <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-700 flex items-center justify-center text-white font-extrabold text-xl shadow">S</div>
+  <!-- Navbar -->
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-xl bg-sky-600 text-white font-bold flex items-center justify-center text-lg">S</span>
         <div>
-          <h1 class="text-xl font-extrabold tracking-tight text-slate-900">Spinzio<span class="text-cyan-600">.in</span></h1>
-          <p class="text-[11px] font-medium text-slate-500 -mt-1">Care in Every Spin • Sandi Road, Hardoi</p>
+          <span class="font-bold text-xl tracking-tight text-slate-900">Spinzio</span>
+          <p class="text-[11px] text-slate-500 -mt-1">Sandi Road, Hardoi</p>
         </div>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
-        <a href="#services" class="hover:text-cyan-600">Services</a>
-        <a href="#pricing" class="hover:text-cyan-600">Rate Card</a>
-        <a href="#faq" class="hover:text-cyan-600">FAQs</a>
-        <a href="#track-section" class="hover:text-cyan-600">Track Order</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#rates" class="hover:text-sky-600">Rate Card</a>
+        <a href="#book-pickup" class="hover:text-sky-600">Book Pickup</a>
+        <a href="#track" class="hover:text-sky-600">Track Order</a>
+        <a href="#faq" class="hover:text-sky-600">FAQ</a>
       </nav>
-      <div class="flex items-center gap-2">
-        <a href="#track-section" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">Track Order</a>
-        <a href="#book-pickup" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">Book Pickup</a>
-      </div>
+      <a href="#book-pickup" class="bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold px-4 py-2 rounded-lg">
+        Book Now
+      </a>
     </div>
   </header>
 
-  <!-- 3-SLIDE HERO BANNER + QUICK OTP BOOKING FORM -->
-  <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-cyan-950 text-white">
-    <div class="max-w-7xl mx-auto px-4 py-10 md:py-16 grid md:grid-cols-12 gap-8 items-center">
-
-      <!-- Left: 3-Slide Hero Carousel -->
-      <div class="md:col-span-7 space-y-6">
-        <div class="hero-slide active space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
-            <span>🎉 Welcome Offer</span><span>•</span><span>Sandi Road, Hardoi</span>
-          </div>
-          <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
-            Flat <span class="text-cyan-400">20% OFF</span> on Your First Laundry &amp; Dry Clean Order!
-          </h2>
-          <p class="text-slate-300 text-base sm:text-lg max-w-2xl">
-            Hygienic individual washes, soft-water processing, barcode garment tagging, and crisp steam pressing—with free doorstep pickup &amp; delivery on orders above ₹350.
-          </p>
-          <div class="flex flex-wrap gap-3 pt-1">
-            <a href="#book-pickup" class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm shadow-lg transition">Claim 20% OFF Now →</a>
-            <a href="#pricing" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/15 transition">View Rate Card</a>
-          </div>
-        </div>
-
-        <div class="hero-slide space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-xs font-bold">
-            <span>⚡ Simple 4-Step Process</span>
-          </div>
-          <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
-            Book. <span class="text-cyan-400">Pickup.</span> Clean. Deliver.
-          </h2>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15"><p class="text-cyan-400 font-extrabold text-sm">01. Book</p><p class="text-xs text-slate-200 mt-1">Choose date &amp; slot online in 30s.</p></div>
-            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15"><p class="text-cyan-400 font-extrabold text-sm">02. Pickup</p><p class="text-xs text-slate-200 mt-1">Rider collects from your doorstep.</p></div>
-            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15"><p class="text-cyan-400 font-extrabold text-sm">03. Clean</p><p class="text-xs text-slate-200 mt-1">Barcode-tagged wash &amp; steam press.</p></div>
-            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15"><p class="text-cyan-400 font-extrabold text-sm">04. Deliver</p><p class="text-xs text-slate-200 mt-1">Fresh delivery in 48 hrs (24 hr express).</p></div>
-          </div>
-        </div>
-
-        <div class="hero-slide space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-xs font-bold">
-            <span>✨ Complete Garment &amp; Home Care</span>
-          </div>
-          <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
-            Everything From <span class="text-cyan-400">Daily Wear</span> to Luxury Dry Cleaning
-          </h2>
-          <p class="text-slate-300 text-base sm:text-lg max-w-2xl">
-            Wash &amp; Fold • Wash &amp; Steam Iron • Silk &amp; Woollen Dry Cleaning • Shoe &amp; Sneaker Spa • Blankets, Quilts &amp; Curtains.
-          </p>
-          <div class="flex flex-wrap gap-2 pt-1 text-xs font-bold">
-            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">🧺 Wash &amp; Fold</span>
-            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">👔 Steam Iron</span>
-            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">🧥 Dry Cleaning</span>
-            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">👟 Shoe Spa</span>
-            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">🛏️ Quilts &amp; Curtains</span>
-          </div>
-        </div>
-
-        <!-- Upgraded Slider Control Dock -->
-        <div class="inline-flex flex-wrap items-center gap-2.5 px-3 py-2 rounded-2xl bg-slate-950/60 border border-white/15 backdrop-blur-md shadow-lg">
-          <button type="button" onclick="changeSlide(-1)" aria-label="Previous slide" class="h-8 w-8 rounded-xl bg-white/10 hover:bg-cyan-500 hover:text-slate-950 border border-white/10 text-sm font-extrabold flex items-center justify-center transition">←</button>
-          <div class="flex items-center gap-1.5 px-1">
-            <button type="button" onclick="goToSlide(0)" class="slide-pill px-3 py-1 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold transition">20% Off</button>
-            <button type="button" onclick="goToSlide(1)" class="slide-pill px-3 py-1 rounded-xl bg-white/10 text-slate-200 hover:bg-white/20 text-xs font-bold transition">How It Works</button>
-            <button type="button" onclick="goToSlide(2)" class="slide-pill px-3 py-1 rounded-xl bg-white/10 text-slate-200 hover:bg-white/20 text-xs font-bold transition">Services</button>
-          </div>
-          <button type="button" onclick="changeSlide(1)" aria-label="Next slide" class="h-8 w-8 rounded-xl bg-white/10 hover:bg-cyan-500 hover:text-slate-950 border border-white/10 text-sm font-extrabold flex items-center justify-center transition">→</button>
-          <span id="slide-counter" class="pl-1.5 pr-1 text-[11px] font-mono font-bold text-cyan-300">01 / 03</span>
-        </div>
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-sky-700 to-slate-900 text-white py-14 px-4">
+    <div class="max-w-6xl mx-auto text-center">
+      <span class="inline-block bg-white/10 border border-white/20 text-xs font-medium px-3 py-1 rounded-full mb-4">
+        Serving Hardoi (PIN 241001) • Free Doorstep Pickup & Delivery
+      </span>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight">
+        Fresh, Crisp Laundry & Dry Cleaning
+      </h1>
+      <p class="mt-4 text-sky-100 max-w-2xl mx-auto text-sm md:text-base">
+        Professional garment care powered by modern machines. Schedule your pickup in 30 seconds and track every step live.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href="#book-pickup" class="bg-white text-sky-700 font-semibold px-6 py-3 rounded-xl shadow hover:bg-sky-50">
+          Schedule Pickup
+        </a>
+        <a href="#rates" class="bg-sky-600/40 border border-white/30 text-white font-semibold px-6 py-3 rounded-xl hover:bg-sky-600/60">
+          View Rate Card
+        </a>
       </div>
-
-      <!-- Right: Quick Booking Form -->
-      <div id="book-pickup" class="md:col-span-5 bg-white text-slate-900 rounded-2xl p-6 shadow-2xl border border-slate-100">
-        <div class="flex items-center justify-between mb-3">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-600">Instant Slot Booking</span>
-            <h3 class="text-xl font-extrabold text-slate-900">Schedule Free Pickup</h3>
-          </div>
-          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">20% OFF 1st</span>
-        </div>
-
-        <form onsubmit="handleQuickBooking(event)" class="space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
-            <input type="text" id="web-name" required placeholder="e.g., Rahul Verma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-cyan-500 outline-none" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number (10 Digits) *</label>
-            <div class="flex gap-2">
-              <input
-                type="tel"
-                id="web-phone"
-                required
-                maxlength="10"
-                inputmode="numeric"
-                pattern="[6-9][0-9]{9}"
-                oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10); resetOtpVerification();"
-                placeholder="9876543210"
-                title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9"
-                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-cyan-500 outline-none"
-              />
-              <button type="button" onclick="onClickSendOtp()" class="px-3.5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold whitespace-nowrap">Send OTP</button>
-            </div>
-            <div id="otp-verify-row" class="hidden mt-2 flex gap-2">
-              <input type="text" id="web-otp" maxlength="6" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6)" placeholder="Enter 6-digit OTP" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
-              <button type="button" onclick="onClickVerifyOtp()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Verify</button>
-            </div>
-            <p id="otp-status-msg" class="text-[11px] font-semibold text-slate-500 mt-1"></p>
-            <div id="recaptcha-container"></div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Service Type *</label>
-              <select id="web-service" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
-                <option value="Wash & Fold (₹79/kg)">Wash &amp; Fold (₹79/kg)</option>
-                <option value="Wash & Steam Iron (₹109/kg)">Wash &amp; Steam Iron (₹109/kg)</option>
-                <option value="Dry Cleaning (Per Piece)">Dry Cleaning (Per Piece)</option>
-                <option value="Shoe & Sneaker Spa">Shoe &amp; Sneaker Spa</option>
-                <option value="Blanket / Quilt / Curtain">Blanket / Quilt / Curtain</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Delivery Speed</label>
-              <select id="web-speed" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
-                <option value="Standard (48 Hrs)">Standard (48 Hrs)</option>
-                <option value="Express (24 Hrs - 2x)">Express (24 Hrs)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Google Places Autocomplete + GPS + Draggable Map Pin -->
-          <div class="space-y-2.5">
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <label class="text-xs font-bold text-slate-700">Area / Locality *</label>
-                <button type="button" onclick="captureGPS('web-location-name')" class="text-[11px] font-bold text-cyan-600 hover:underline">📍 Use Current Location</button>
-              </div>
-              <input
-                type="text"
-                id="web-location-name"
-                autocomplete="off"
-                required
-                placeholder="Type Avas Vikas, Hardevganj, Sandi Road..."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-cyan-500 outline-none"
-              />
-              <p id="gps-pin-status" class="text-[11px] font-semibold text-emerald-700 mt-1 hidden"></p>
-              <div id="gmap-picker" class="hidden w-full h-52 rounded-xl border border-slate-300 mt-2 overflow-hidden"></div>
-              <p id="gmap-tip" class="hidden text-[11px] text-slate-500 mt-1">Pin ko ungli se drag karke exact gate par set karein.</p>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">House No., Street &amp; Colony *</label>
-              <input
-                type="text"
-                id="web-address"
-                required
-                placeholder="e.g., H.No. 14, Avas Vikas Colony"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-cyan-500 outline-none"
-              />
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Landmark *</label>
-              <input
-                type="text"
-                id="web-landmark"
-                required
-                placeholder="e.g., Near Petrol Pump / Opp. SBI ATM"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-cyan-500 outline-none"
-              />
-            </div>
-          </div>
-
-          <!-- Next 7 Days Date Selector + Live Slot Availability -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Pickup Date (Next 7 Days) *</label>
-              <select
-                id="web-date"
-                required
-                onchange="renderPickupSlots()"
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-cyan-500 outline-none"
-              ></select>
-            </div>
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <label class="text-xs font-bold text-slate-700">Pickup Slot *</label>
-                <span id="slot-summary-badge" class="text-[10px] font-extrabold text-cyan-700"></span>
-              </div>
-              <select
-                id="web-slot"
-                required
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-cyan-500 outline-none"
-              ></select>
-            </div>
-          </div>
-          <p id="slot-detail-note" class="text-[11px] text-slate-500 -mt-1"></p>
-
-          <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm shadow-md transition">
-            Confirm Pickup &amp; Get Tracking ID
-          </button>
-          <p class="text-[10px] text-slate-400 text-center">By booking, you agree to our <button type="button" onclick="openLegal('terms')" class="underline hover:text-cyan-600">Terms</button> &amp; <button type="button" onclick="openLegal('privacy')" class="underline hover:text-cyan-600">Privacy Policy</button>.</p>
-        </form>
-
-        <div id="last-booking-card" class="hidden mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Why Choose Spinzio Trust Bar -->
-  <section class="bg-white border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-      <div><p class="text-lg font-extrabold text-cyan-700">Soft Water</p><p class="text-xs text-slate-500">Protects fabric color &amp; life</p></div>
-      <div><p class="text-lg font-extrabold text-cyan-700">Individual Wash</p><p class="text-xs text-slate-500">No mixing of customer clothes</p></div>
-      <div><p class="text-lg font-extrabold text-cyan-700">Barcode Tagged</p><p class="text-xs text-slate-500">Proper garment tracking</p></div>
-      <div><p class="text-lg font-extrabold text-cyan-700">48-Hr Delivery</p><p class="text-xs text-slate-500">24-Hr Express available</p></div>
     </div>
   </section>
 
-  <!-- Services Grid -->
-  <div id="services" class="max-w-7xl mx-auto px-4 py-14">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <span class="text-xs font-extrabold uppercase tracking-widest text-cyan-600">Complete Garment &amp; Home Care</span>
-      <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">6 Specialized Care Divisions</h3>
+  <!-- Rate Card -->
+  <section id="rates" class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-2xl font-bold text-slate-900 text-center">Transparent Rate Card</h2>
+    <p class="text-sm text-slate-500 text-center mt-1">Simple, upfront pricing with zero hidden charges.</p>
+    <div class="grid md:grid-cols-3 gap-5 mt-8">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <h3 class="font-bold text-lg text-slate-900">Wash & Fold</h3>
+        <p class="text-3xl font-extrabold text-sky-600 mt-2">₹79 <span class="text-sm font-normal text-slate-500">/ kg</span></p>
+        <p class="text-xs text-slate-500 mt-2">Everyday clothes, hygienic wash, neatly folded. 48-hr delivery.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-sky-200 ring-1 ring-sky-100">
+        <h3 class="font-bold text-lg text-slate-900">Wash & Steam Iron</h3>
+        <p class="text-3xl font-extrabold text-sky-600 mt-2">₹119 <span class="text-sm font-normal text-slate-500">/ kg</span></p>
+        <p class="text-xs text-slate-500 mt-2">Cleaned, crisp steam-pressed, and hanger/fold packed.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <h3 class="font-bold text-lg text-slate-900">Dry Cleaning</h3>
+        <p class="text-3xl font-extrabold text-sky-600 mt-2">From ₹99 <span class="text-sm font-normal text-slate-500">/ pc</span></p>
+        <p class="text-xs text-slate-500 mt-2">Blazers, sarees, lehengas, blankets, and delicate wear.</p>
+      </div>
     </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="h-10 w-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-xl mb-3">🧺</div><h4 class="font-extrabold">Wash &amp; Fold (By Weight)</h4><p class="text-xs text-slate-600 mt-1">Sorted by color, washed in soft water, tumble dried, and neatly folded.</p><p class="mt-3 text-sm font-extrabold text-cyan-700">₹79 / kg</p></div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-3">👔</div><h4 class="font-extrabold">Wash &amp; Steam Iron</h4><p class="text-xs text-slate-600 mt-1">Daily wear &amp; office garments washed and finished on vacuum steam tables.</p><p class="mt-3 text-sm font-extrabold text-cyan-700">₹109 / kg</p></div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="h-10 w-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl mb-3">🧥</div><h4 class="font-extrabold">Luxury Dry Cleaning</h4><p class="text-xs text-slate-600 mt-1">Care for silk sarees, lehengas, suits, sherwanis, jackets &amp; blazers.</p><p class="mt-3 text-sm font-extrabold text-cyan-700">Starts at ₹99 / pc</p></div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="h-10 w-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-3">👟</div><h4 class="font-extrabold">Shoe &amp; Bag Spa</h4><p class="text-xs text-slate-600 mt-1">Midsole whitening, suede care, deodorizing &amp; deep sneaker cleaning.</p><p class="mt-3 text-sm font-extrabold text-cyan-700">Starts at ₹249 / pair</p></div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-3">🛏️</div><h4 class="font-extrabold">Blanket, Quilt &amp; Curtain Care</h4><p class="text-xs text-slate-600 mt-1">Deep sanitization for heavy winter quilts, comforters, and curtains.</p><p class="mt-3 text-sm font-extrabold text-cyan-700">Starts at ₹199 / pc</p></div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="h-10 w-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl mb-3">⚡</div><h4 class="font-extrabold">Express 24-Hr Delivery</h4><p class="text-xs text-slate-600 mt-1">Priority washing, drying &amp; steam finishing when you need it fast.</p><p class="mt-3 text-sm font-extrabold text-cyan-700">2x Standard Rate</p></div>
-    </div>
-  </div>
+  </section>
 
-  <!-- Transparent Rate Card -->
-  <div id="pricing" class="max-w-7xl mx-auto px-4 pb-14">
-    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+  <!-- Book Pickup Form -->
+  <section id="book-pickup" class="max-w-3xl mx-auto px-4 py-10">
+    <div class="bg-white rounded-2xl shadow-md border border-slate-100 p-6 md:p-8">
+      <h2 class="text-2xl font-bold text-slate-900">Book Doorstep Pickup</h2>
+      <p class="text-sm text-slate-500 mt-1">Pin your exact pickup gate on the map for faster rider arrival.</p>
+
+      <form id="bookingForm" class="mt-6 space-y-4">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+            <input type="text" id="custName" required placeholder="e.g. Amit Verma"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number *</label>
+            <input type="tel" id="custPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
+          </div>
+        </div>
+
+        <!-- Area / Locality with Places API (New) -->
+        <div class="relative">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Area / Locality (Hardoi) *</label>
+          <input type="text" id="localityInput" required autocomplete="off"
+            placeholder="Type Avas Vikas, Sandi Road, Hardevganj..."
+            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
+          <div id="suggestionsBox" class="hidden absolute left-0 right-0 bg-white border border-slate-200 rounded-lg shadow-lg max-h-48 overflow-y-auto z-50 mt-1"></div>
+          <p id="pinStatus" class="text-xs font-medium mt-1 text-slate-500">Serviceable PIN: 241001 (Hardoi)</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">House / Flat / Street *</label>
+            <input type="text" id="houseStreet" required placeholder="House No. 12, Gali 3"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Landmark *</label>
+            <input type="text" id="landmark" required placeholder="Near Water Tank / Temple"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
+          </div>
+        </div>
+
+        <!-- Draggable Google Map -->
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-600">Standardized Pricing</span>
-          <h3 class="text-2xl font-extrabold text-slate-900">Transparent Rate Card</h3>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-semibold text-slate-700">Adjust Exact Gate Pin</label>
+            <button type="button" id="gpsBtn" class="text-xs text-sky-600 font-semibold hover:underline">
+              Use Current GPS Location
+            </button>
+          </div>
+          <div id="map" class="w-full h-64 rounded-xl border border-slate-200 bg-slate-100"></div>
         </div>
-        <span class="text-xs font-semibold text-slate-500">Free pickup &amp; delivery on orders ₹350+ • Flat 20% OFF on 1st Order</span>
-      </div>
 
-      <div class="flex flex-wrap gap-2 mb-5 text-xs font-bold">
-        <button onclick="showRateTab('laundry')" id="rtab-laundry" class="rate-tab px-4 py-2 rounded-full bg-slate-900 text-white">Laundry (Per Kg)</button>
-        <button onclick="showRateTab('dryclean')" id="rtab-dryclean" class="rate-tab px-4 py-2 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200">Dry Cleaning</button>
-        <button onclick="showRateTab('household')" id="rtab-household" class="rate-tab px-4 py-2 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200">Blankets &amp; Curtains</button>
-        <button onclick="showRateTab('shoes')" id="rtab-shoes" class="rate-tab px-4 py-2 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200">Shoe &amp; Bag Spa</button>
-      </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Pickup Date *</label>
+            <select id="pickupDate" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Pickup Slot *</label>
+            <select id="pickupSlot" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="09:00 AM - 12:00 PM">09:00 AM – 12:00 PM</option>
+              <option value="12:00 PM - 03:00 PM">12:00 PM – 03:00 PM</option>
+              <option value="03:00 PM - 06:00 PM">03:00 PM – 06:00 PM</option>
+              <option value="06:00 PM - 08:30 PM">06:00 PM – 08:30 PM</option>
+            </select>
+          </div>
+        </div>
 
-      <div id="rate-laundry" class="rate-panel grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold">Wash &amp; Fold</p><p class="text-xl font-extrabold text-cyan-700 mt-1">₹79 / kg</p><p class="text-xs text-slate-500 mt-1">Min 3 kg • 48 Hrs</p></div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold">Wash &amp; Steam Iron</p><p class="text-xl font-extrabold text-cyan-700 mt-1">₹109 / kg</p><p class="text-xs text-slate-500 mt-1">Min 3 kg • 48 Hrs</p></div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold">Premium Shirt W&amp;I (Pc)</p><p class="text-xl font-extrabold text-cyan-700 mt-1">₹50 / pc</p><p class="text-xs text-slate-500 mt-1">Individual hanger finish</p></div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold">Express Laundry (24 Hrs)</p><p class="text-xl font-extrabold text-cyan-700 mt-1">2× Rate</p><p class="text-xs text-slate-500 mt-1">Same / next day priority</p></div>
-      </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Service Type *</label>
+          <select id="serviceType" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <option value="Wash & Fold (₹79/kg)">Wash & Fold (₹79/kg)</option>
+            <option value="Wash & Steam Iron (₹119/kg)">Wash & Steam Iron (₹119/kg)</option>
+            <option value="Dry Cleaning">Dry Cleaning</option>
+            <option value="Mixed / Not Sure">Mixed / Not Sure</option>
+          </select>
+        </div>
 
-      <div id="rate-dryclean" class="rate-panel hidden overflow-x-auto">
-        <table class="w-full text-left text-sm">
-          <thead><tr class="border-b border-slate-200 text-xs uppercase text-slate-500"><th class="py-2 pr-4">Garment</th><th class="py-2 pr-4">Rate</th><th class="py-2 pr-4">Garment</th><th class="py-2">Rate</th></tr></thead>
-          <tbody class="divide-y divide-slate-100">
-            <tr><td class="py-2 pr-4">Shirt / T-Shirt</td><td class="py-2 pr-4 font-bold text-cyan-700">₹99</td><td class="py-2 pr-4">Saree (Plain / Cotton)</td><td class="py-2 font-bold text-cyan-700">₹199</td></tr>
-            <tr><td class="py-2 pr-4">Trouser / Jeans</td><td class="py-2 pr-4 font-bold text-cyan-700">₹119</td><td class="py-2 pr-4">Saree (Silk / Heavy)</td><td class="py-2 font-bold text-cyan-700">₹299 – ₹399</td></tr>
-            <tr><td class="py-2 pr-4">Kurta / Pyjama (Set)</td><td class="py-2 pr-4 font-bold text-cyan-700">₹199</td><td class="py-2 pr-4">Lehenga (Heavy / Bridal)</td><td class="py-2 font-bold text-cyan-700">₹699+</td></tr>
-            <tr><td class="py-2 pr-4">2-Piece Suit (Coat + Pant)</td><td class="py-2 pr-4 font-bold text-cyan-700">₹349</td><td class="py-2 pr-4">Ladies Suit (3-Pc)</td><td class="py-2 font-bold text-cyan-700">₹249</td></tr>
-            <tr><td class="py-2 pr-4">Blazer / Coat</td><td class="py-2 pr-4 font-bold text-cyan-700">₹249</td><td class="py-2 pr-4">Shawl / Stole</td><td class="py-2 font-bold text-cyan-700">₹149</td></tr>
-            <tr><td class="py-2 pr-4">Sherwani / Bandhgala</td><td class="py-2 pr-4 font-bold text-cyan-700">₹499+</td><td class="py-2 pr-4">Winter Jacket / Puffer</td><td class="py-2 font-bold text-cyan-700">₹299</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div id="rate-household" class="rate-panel hidden grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold">Single Blanket / Razai</p><p class="text-xl font-extrabold text-cyan-700 mt-1">₹199</p></div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold">Double Blanket / Quilt</p><p class="text-xl font-extrabold text-cyan-700 mt-1">₹299</p></div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold">Curtain (Window / Door)</p><p class="text-xl font-extrabold text-cyan-700 mt-1">₹149 – ₹249</p></div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold">Carpet Cleaning</p><p class="text-xl font-extrabold text-cyan-700 mt-1">₹35 / sq ft</p></div>
-      </div>
-
-      <div id="rate-shoes" class="rate-panel hidden grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold">Canvas / Sports Sneakers</p><p class="text-xl font-extrabold text-cyan-700 mt-1">₹249 / pair</p></div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold">Leather / Suede Shoes</p><p class="text-xl font-extrabold text-cyan-700 mt-1">₹349 / pair</p></div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold">Handbag / Purse Spa</p><p class="text-xl font-extrabold text-cyan-700 mt-1">₹299+</p></div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold">Travel / Trolley Bag</p><p class="text-xl font-extrabold text-cyan-700 mt-1">₹399+</p></div>
-      </div>
-      <p class="text-[11px] text-slate-500 mt-4">*Rates are indicative and may vary slightly based on fabric delicacy, heavy embellishments, or stain treatment requirements.</p>
-    </div>
-  </div>
-
-  <!-- Live Customer Order Tracker -->
-  <section id="track-section" class="max-w-4xl mx-auto px-4 pb-14">
-    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-      <span class="text-xs font-extrabold uppercase text-cyan-600">Real-Time Status</span>
-      <h3 class="text-2xl font-extrabold mb-4">Track Your Order</h3>
-      <div class="flex gap-2 mb-5">
-        <input type="text" id="track-input" placeholder="Enter Order ID (e.g., SPZ-1001) or 10-digit Mobile" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-cyan-500" />
-        <button onclick="renderTracker()" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold">Track</button>
-      </div>
-      <div id="customer-orders-list" class="space-y-3 text-sm text-slate-600">Enter your Order ID or 10-digit mobile number to check live status.</div>
+        <button type="submit" id="submitOrderBtn"
+          class="w-full bg-sky-600 hover:bg-sky-700 disabled:bg-slate-400 text-white font-semibold py-3 rounded-xl shadow transition">
+          Confirm Pickup Booking
+        </button>
+        <p id="bookingMsg" class="text-sm text-center font-medium mt-2"></p>
+      </form>
     </div>
   </section>
 
-  <!-- Frequently Asked Questions -->
-  <section id="faq" class="max-w-4xl mx-auto px-4 pb-16">
-    <h3 class="text-2xl font-extrabold text-slate-900 mb-5 text-center">Frequently Asked Questions</h3>
-    <div class="space-y-3">
-      <details class="bg-white rounded-xl border border-slate-200 p-4 cursor-pointer">
-        <summary class="font-bold text-sm flex justify-between items-center">Is pickup and delivery free? <span class="text-cyan-600">+</span></summary>
-        <p class="text-xs text-slate-600 mt-2">Yes, pickup and delivery are free on orders of ₹350 and above across Sandi Road &amp; nearby areas in Hardoi.</p>
+  <!-- Track Order -->
+  <section id="track" class="max-w-3xl mx-auto px-4 py-8">
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+      <h2 class="text-xl font-bold text-slate-900">Track Your Order</h2>
+      <div class="flex gap-2 mt-3">
+        <input type="text" id="trackPhone" placeholder="Enter 10-digit mobile number"
+          class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-sky-500" />
+        <button id="trackBtn" class="bg-slate-900 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-slate-800">
+          Track
+        </button>
+      </div>
+      <div id="trackResult" class="mt-4 text-sm text-slate-600"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="max-w-3xl mx-auto px-4 py-8">
+    <h2 class="text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+    <div class="space-y-3 text-sm">
+      <details class="bg-white p-4 rounded-xl border border-slate-100">
+        <summary class="font-semibold cursor-pointer">Which areas in Hardoi do you serve?</summary>
+        <p class="text-slate-600 mt-2">We currently serve serviceable locations under Hardoi PIN <strong>241001</strong> including Sandi Road, Avas Vikas, Civil Lines, and Hardevganj.</p>
       </details>
-      <details class="bg-white rounded-xl border border-slate-200 p-4 cursor-pointer">
-        <summary class="font-bold text-sm flex justify-between items-center">Do you mix my clothes with other customers' clothes? <span class="text-cyan-600">+</span></summary>
-        <p class="text-xs text-slate-600 mt-2">No. Every order is processed separately in its own wash load and tagged with a unique order barcode.</p>
-      </details>
-      <details class="bg-white rounded-xl border border-slate-200 p-4 cursor-pointer">
-        <summary class="font-bold text-sm flex justify-between items-center">How do I pay for my order? <span class="text-cyan-600">+</span></summary>
-        <p class="text-xs text-slate-600 mt-2">You can pay via UPI (GPay / PhonePe / Paytm) or Cash at the time of doorstep delivery or counter pickup.</p>
-      </details>
-      <details class="bg-white rounded-xl border border-slate-200 p-4 cursor-pointer">
-        <summary class="font-bold text-sm flex justify-between items-center">How long does standard delivery take? <span class="text-cyan-600">+</span></summary>
-        <p class="text-xs text-slate-600 mt-2">Standard turnaround is usually 48 hours for laundry and 3–4 days for heavy dry cleaning. Express 24-hour delivery is available at 2x the standard rate.</p>
+      <details class="bg-white p-4 rounded-xl border border-slate-100">
+        <summary class="font-semibold cursor-pointer">What is the standard turnaround time?</summary>
+        <p class="text-slate-600 mt-2">Wash & Fold / Steam Iron orders are typically delivered within 48 hours. Dry cleaning takes 3–4 days.</p>
       </details>
     </div>
   </section>
 
-  <!-- Legal & Copyright Footer -->
-  <footer class="bg-slate-900 text-slate-300 pt-12 pb-8 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs pb-8 border-b border-slate-800">
-      <div class="space-y-2">
-        <div class="flex items-center gap-2">
-          <div class="h-8 w-8 rounded-lg bg-cyan-500 text-slate-950 font-extrabold text-base flex items-center justify-center">S</div>
-          <span class="text-lg font-extrabold text-white">Spinzio<span class="text-cyan-400">.in</span></span>
-        </div>
-        <p class="text-slate-400 leading-relaxed">Professional laundry, steam ironing, dry cleaning, and shoe spa powered by soft-water care and barcode tracking.</p>
+  <!-- Footer (Staff Login removed from Quick Links) -->
+  <footer class="bg-slate-900 text-slate-300 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <h3 class="text-white font-bold text-lg">Spinzio</h3>
+        <p class="text-slate-400 mt-2">Premium Laundry & Dry Cleaning</p>
+        <p class="text-slate-400">Sandi Road, Hardoi, Uttar Pradesh — 241001</p>
       </div>
       <div>
-        <h4 class="font-bold text-white uppercase tracking-wider mb-3">Store &amp; Contact</h4>
-        <p class="text-slate-400">📍 Sandi Road, Hardoi, Uttar Pradesh</p>
-        <p class="text-slate-400 mt-1">🕘 Open Daily: 9:00 AM – 8:00 PM</p>
-        <p class="text-slate-400 mt-1">✉️ care@spinzio.in</p>
-      </div>
-      <div>
-        <h4 class="font-bold text-white uppercase tracking-wider mb-3">Policies &amp; Legal</h4>
+        <h4 class="text-white font-semibold mb-2">Quick Links</h4>
         <ul class="space-y-1.5 text-slate-400">
-          <li><button type="button" onclick="openLegal('privacy')" class="hover:text-cyan-400">Privacy Policy</button></li>
-          <li><button type="button" onclick="openLegal('terms')" class="hover:text-cyan-400">Terms &amp; Conditions</button></li>
-          <li><button type="button" onclick="openLegal('refund')" class="hover:text-cyan-400">Cancellation &amp; Refund Policy</button></li>
+          <li><a href="#rates" class="hover:text-white">Rate Card</a></li>
+          <li><a href="#book-pickup" class="hover:text-white">Book Pickup</a></li>
+          <li><a href="#track" class="hover:text-white">Track Order</a></li>
+          <li><a href="#faq" class="hover:text-white">FAQs</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="font-bold text-white uppercase tracking-wider mb-3">Quick Links</h4>
-        <ul class="space-y-1.5 text-slate-400">
-          <li><a href="#book-pickup" class="hover:text-cyan-400">Book Free Pickup</a></li>
-          <li><a href="#pricing" class="hover:text-cyan-400">Rate Card</a></li>
-          <li><a href="#track-section" class="hover:text-cyan-400">Track Order</a></li>
-          <li><a href="/staff.html" class="hover:text-cyan-400">Staff Login</a></li>
-        </ul>
+        <h4 class="text-white font-semibold mb-2">Policies</h4>
+        <p class="text-xs text-slate-400">All orders are processed under standard garment-care terms. Please check pockets before handing over clothes.</p>
       </div>
     </div>
-    <div class="max-w-7xl mx-auto px-4 pt-6 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-      <p>© 2026 Spinzio™. All rights reserved. Trademarks and service marks belong to Spinzio.</p>
-      <p>Made with care in Hardoi, India</p>
+    <div class="border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+      © 2026 Spinzio. All rights reserved.
     </div>
   </footer>
 
-  <!-- Floating Book Button -->
-  <a href="#book-pickup" title="Book Pickup" class="fixed bottom-5 right-5 z-40 h-12 px-4 rounded-full bg-cyan-600 hover:bg-cyan-700 text-white font-extrabold text-xs shadow-xl flex items-center gap-2 transition">
-    <span>🧺 Book Now</span>
-  </a>
-
-  <!-- Legal Policy Modal -->
-  <div id="legal-modal" class="fixed inset-0 z-[90] hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[80vh] overflow-y-auto space-y-3">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-        <h3 id="legal-title" class="text-lg font-extrabold text-slate-900">Policy</h3>
-        <button type="button" onclick="closeLegal()" class="h-8 w-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-sm">✕</button>
-      </div>
-      <div id="legal-body" class="text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed"></div>
-    </div>
-  </div>
-
-  <script>
-    let orders = JSON.parse(localStorage.getItem("spinzio_orders") || "[]");
-    window.orders = orders;
-    window.isPhoneVerified = false;
-
-    const LEGAL_DOCS = {
-      privacy: {
-        title: "Privacy Policy — Spinzio™",
-        body: `<p><strong>Information We Collect:</strong> When you book a pickup, we collect your name, 10-digit mobile number (verified via Firebase Phone Auth OTP), pickup area, address, and landmark.</p>
-               <p><strong>How We Use It:</strong> Your details are used solely to schedule pickups, process orders, coordinate riders, and share live order status updates.</p>
-               <p><strong>Data Security:</strong> Data is stored on Google Firebase Cloud Firestore. We do not sell or share your personal details with third-party advertisers.</p>`
-      },
-      terms: {
-        title: "Terms & Conditions — Spinzio™",
-        body: `<p><strong>Garment Inspection:</strong> Customers are requested to check pockets and inform us of color-bleeding garments or delicate trims before handover.</p>
-               <p><strong>Stain Removal:</strong> We use professional spotting chemicals, though complete stain removal cannot be assured on old or set-in stains.</p>
-               <p><strong>Liability &amp; Unclaimed Items:</strong> Any claim for damage or loss must be reported within 24 hours of delivery. Liability is typically limited up to 5× the processing charge of the specific garment. Unclaimed garments are held for up to 30 days.</p>`
-      },
-      refund: {
-        title: "Cancellation & Refund Policy — Spinzio™",
-        body: `<p><strong>Cancellations:</strong> Pickup bookings can be cancelled free of charge before the rider is dispatched.</p>
-               <p><strong>Re-wash Support:</strong> If you are not satisfied with cleaning or pressing quality, report it within 24 hours of delivery for a free re-process.</p>
-               <p><strong>Refunds:</strong> Approved refunds for prepaid orders are typically issued within 5–7 working days to the original payment mode.</p>`
-      }
-    };
-
-    function openLegal(type) {
-      const doc = LEGAL_DOCS[type];
-      if (!doc) return;
-      document.getElementById("legal-title").textContent = doc.title;
-      document.getElementById("legal-body").innerHTML = doc.body;
-      document.getElementById("legal-modal").classList.remove("hidden");
-    }
-    function closeLegal() {
-      document.getElementById("legal-modal").classList.add("hidden");
-    }
-
-    let currentSlide = 0;
-    const slides = document.querySelectorAll(".hero-slide");
-    const pills = document.querySelectorAll(".slide-pill");
-    function goToSlide(idx) {
-      currentSlide = (idx + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
-      pills.forEach((p, i) => {
-        p.className = i === currentSlide
-          ? "slide-pill px-3 py-1 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold transition"
-          : "slide-pill px-3 py-1 rounded-xl bg-white/10 text-slate-200 hover:bg-white/20 text-xs font-bold transition";
-      });
-      const counter = document.getElementById("slide-counter");
-      if (counter) counter.textContent = `0${currentSlide + 1} / 0${slides.length}`;
-    }
-    function changeSlide(dir) { goToSlide(currentSlide + dir); }
-    setInterval(() => changeSlide(1), 6000);
-
-    const PICKUP_SLOTS = [
-      { id: "Morning (9 AM – 12 PM)", label: "Morning (9 AM – 12 PM)", capacity: 6, endHour: 12 },
-      { id: "Afternoon (12 PM – 4 PM)", label: "Afternoon (12 PM – 4 PM)", capacity: 6, endHour: 16 },
-      { id: "Evening (4 PM – 8 PM)", label: "Evening (4 PM – 8 PM)", capacity: 6, endHour: 20 }
-    ];
-
-    function formatIsoDate(dateObj) {
-      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(dateObj.getDate()).padStart(2, "0")}`;
-    }
-
-    function populateNextSevenDays() {
-      const dateSelect = document.getElementById("web-date");
-      if (!dateSelect) return;
-      const today = new Date();
-      const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      const opts = [];
-      for (let i = 0; i < 7; i++) {
-        const dt = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
-        const iso = formatIsoDate(dt);
-        const tag = i === 0 ? "Today — " : i === 1 ? "Tomorrow — " : "";
-        opts.push(`<option value="${iso}">${tag}${days[dt.getDay()]}, ${dt.getDate()} ${months[dt.getMonth()]}</option>`);
-      }
-      dateSelect.innerHTML = opts.join("");
-    }
-
-    function getSlotRemaining(dateIso, slotId) {
-      const allOrders = window.orders || orders || [];
-      const slotDef = PICKUP_SLOTS.find(s => s.id === slotId);
-      if (!slotDef) return 0;
-      const bookedCount = allOrders.filter(o => {
-        const orderDate = String(o.pickupDate || (o.createdAt || "").slice(0, 10));
-        return orderDate === dateIso && o.slot === slotId && o.status !== "Cancelled";
-      }).length;
-      return Math.max(0, slotDef.capacity - bookedCount);
-    }
-
-    function renderPickupSlots() {
-      const dateSelect = document.getElementById("web-date");
-      const slotSelect = document.getElementById("web-slot");
-      const summaryEl = document.getElementById("slot-summary-badge");
-      const noteEl = document.getElementById("slot-detail-note");
-      if (!dateSelect || !slotSelect) return;
-
-      const selectedDate = dateSelect.value || formatIsoDate(new Date());
-      const isToday = selectedDate === formatIsoDate(new Date());
-      const nowHour = new Date().getHours();
-      const prevSlot = slotSelect.value;
-      let totalOpen = 0;
-
-      slotSelect.innerHTML = PICKUP_SLOTS.map(slot => {
-        const left = getSlotRemaining(selectedDate, slot.id);
-        const expired = isToday && nowHour >= slot.endHour;
-        const open = expired ? 0 : left;
-        totalOpen += open;
-        if (expired) return `<option value="${slot.id}" disabled>${slot.label} — Closed Today</option>`;
-        if (open === 0) return `<option value="${slot.id}" disabled>${slot.label} — Full (0 left)</option>`;
-        return `<option value="${slot.id}">${slot.label} — ${open} ${open === 1 ? "slot" : "slots"} left</option>`;
-      }).join("");
-
-      const firstOpen = Array.from(slotSelect.options).find(opt => !opt.disabled);
-      if (prevSlot && Array.from(slotSelect.options).some(o => o.value === prevSlot && !o.disabled)) {
-        slotSelect.value = prevSlot;
-      } else if (firstOpen) {
-        slotSelect.value = firstOpen.value;
-      }
-
-      if (summaryEl) summaryEl.textContent = `${totalOpen} open`;
-      if (noteEl) {
-        noteEl.textContent = firstOpen
-          ? `Showing live availability for ${selectedDate}. Book up to 6 days ahead anytime.`
-          : "No slots open on this date. Please select another day.";
-      }
-    }
-    window.renderPickupSlots = renderPickupSlots;
-
-    function showRateTab(name) {
-      document.querySelectorAll(".rate-panel").forEach(p => p.classList.add("hidden"));
-      document.getElementById("rate-" + name).classList.remove("hidden");
-      document.querySelectorAll(".rate-tab").forEach(t => t.className = "rate-tab px-4 py-2 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200");
-      document.getElementById("rtab-" + name).className = "rate-tab px-4 py-2 rounded-full bg-slate-900 text-white";
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("spinzio-toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3400);
-    }
-
-    // Google Places Autocomplete + Draggable Map Pin + GPS
-    let gMap, gMarker, gGeocoder, gMapsReady = false;
-
-    function initSpinzioGoogleMaps() {
-      if (gMapsReady || !window.google || !google.maps || !google.maps.places) return;
-      const inputEl = document.getElementById("web-location-name");
-      const mapDiv = document.getElementById("gmap-picker");
-      const tipEl = document.getElementById("gmap-tip");
-      const statusEl = document.getElementById("gps-pin-status");
-      if (!inputEl || !mapDiv) return;
-
-      gMapsReady = true;
-      gGeocoder = new google.maps.Geocoder();
-
-      const autocomplete = new google.maps.places.Autocomplete(inputEl, {
-        componentRestrictions: { country: "in" },
-        fields: ["formatted_address", "geometry", "name"]
-      });
-
-      function updatePinData(lat, lng, labelText) {
-        const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=two-wheeler`;
-        const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
-        inputEl.dataset.lat = Number(lat).toFixed(6);
-        inputEl.dataset.lng = Number(lng).toFixed(6);
-        inputEl.dataset.mapUrl = mapUrl;
-        inputEl.dataset.navUrl = navUrl;
-
-        if (labelText) inputEl.value = labelText;
-        if (statusEl) {
-          statusEl.innerHTML = `✓ Exact pin saved (${Number(lat).toFixed(5)}, ${Number(lng).toFixed(5)}) • <a href="${mapUrl}" target="_blank" class="underline text-cyan-700 font-bold">Verify on Map</a>`;
-          statusEl.classList.remove("hidden");
-        }
-      }
-
-      function showMapAt(lat, lng, labelText) {
-        mapDiv.classList.remove("hidden");
-        if (tipEl) tipEl.classList.remove("hidden");
-
-        const pos = { lat: Number(lat), lng: Number(lng) };
-        if (!gMap) {
-          gMap = new google.maps.Map(mapDiv, {
-            center: pos,
-            zoom: 17,
-            mapTypeControl: false,
-            streetViewControl: false
-          });
-          gMarker = new google.maps.Marker({
-            position: pos,
-            map: gMap,
-            draggable: true,
-            title: "Drag to exact pickup gate"
-          });
-
-          gMarker.addListener("dragend", () => {
-            const p = gMarker.getPosition();
-            updatePinData(p.lat(), p.lng(), "");
-            gGeocoder.geocode({ location: { lat: p.lat(), lng: p.lng() } }, (results, status) => {
-              if (status === "OK" && results[0]) {
-                inputEl.value = results[0].formatted_address;
-              }
-            });
-          });
-        } else {
-          gMap.setCenter(pos);
-          gMap.setZoom(17);
-          gMarker.setPosition(pos);
-        }
-
-        updatePinData(pos.lat, pos.lng, labelText);
-      }
-
-      autocomplete.addListener("place_changed", () => {
-        const place = autocomplete.getPlace();
-        if (!place.geometry || !place.geometry.location) return;
-        showMapAt(
-          place.geometry.location.lat(),
-          place.geometry.location.lng(),
-          place.formatted_address || place.name || ""
-        );
-      });
-
-      window.captureGPS = function () {
-        if (!navigator.geolocation) return showToast("GPS not supported on this device.");
-        showToast("Getting GPS location...");
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            const lat = pos.coords.latitude;
-            const lng = pos.coords.longitude;
-            showMapAt(lat, lng, "");
-            gGeocoder.geocode({ location: { lat, lng } }, (results, status) => {
-              if (status === "OK" && results[0]) {
-                inputEl.value = results[0].formatted_address;
-              }
-            });
-            showToast("Pin placed! Drag if needed.");
-          },
-          (err) => showToast("GPS Error: " + err.message),
-          { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
-        );
-      };
-    }
-
-    const gmapPoll = setInterval(() => {
-      if (window.google && google.maps && google.maps.places) {
-        initSpinzioGoogleMaps();
-        clearInterval(gmapPoll);
-      }
-    }, 300);
-
-    function resetOtpVerification() {
-      window.isPhoneVerified = false;
-      const msg = document.getElementById("otp-status-msg");
-      if (msg) msg.textContent = "";
-    }
-
-    async function onClickSendOtp() {
-      const phone = document.getElementById("web-phone").value.trim();
-      const statusEl = document.getElementById("otp-status-msg");
-      if (!/^[6-9]\d{9}$/.test(phone)) {
-        statusEl.textContent = "Enter a valid 10-digit Indian mobile number (6-9).";
-        return showToast("Enter a valid 10-digit mobile number.");
-      }
-      try {
-        statusEl.textContent = "Sending OTP via SMS...";
-        await window.spinzioSendOTP(phone, "recaptcha-container");
-        document.getElementById("otp-verify-row").classList.remove("hidden");
-        statusEl.textContent = `OTP sent to +91 ${phone}.`;
-        showToast("OTP sent!");
-      } catch (err) {
-        statusEl.textContent = err.message || "Could not send OTP.";
-        showToast(err.message || "OTP error");
-      }
-    }
-
-    async function onClickVerifyOtp() {
-      const otp = document.getElementById("web-otp").value.trim();
-      const statusEl = document.getElementById("otp-status-msg");
-      if (otp.length !== 6) return showToast("Enter the 6-digit OTP.");
-      try {
-        await window.spinzioVerifyOTP(otp);
-        window.isPhoneVerified = true;
-        statusEl.textContent = "Mobile number verified ✓";
-        statusEl.className = "text-[11px] font-bold text-emerald-700 mt-1";
-        showToast("OTP verified!");
-      } catch (err) {
-        window.isPhoneVerified = false;
-        statusEl.textContent = "Invalid or expired OTP.";
-        statusEl.className = "text-[11px] font-bold text-rose-600 mt-1";
-        showToast("OTP verification failed.");
-      }
-    }
-
-    function handleQuickBooking(e) {
-      e.preventDefault();
-      const phone = document.getElementById("web-phone").value.trim();
-      if (!/^[6-9]\d{9}$/.test(phone)) return showToast("Enter a valid 10-digit mobile number (starting with 6-9).");
-      if (!window.isPhoneVerified) return showToast("Please verify your mobile number with OTP first.");
-
-      const slotSelect = document.getElementById("web-slot");
-      if (!slotSelect.value || slotSelect.options[slotSelect.selectedIndex]?.disabled) {
-        return showToast("Selected pickup slot is unavailable.");
-      }
-
-      const locEl = document.getElementById("web-location-name");
-      const pickupDate = document.getElementById("web-date").value;
-      const slotLabel = slotSelect.value;
-      const areaName = locEl.value.trim();
-      const streetAddr = document.getElementById("web-address").value.trim();
-      const landmark = document.getElementById("web-landmark").value.trim();
-      const lat = locEl.dataset.lat || "";
-      const lng = locEl.dataset.lng || "";
-      const mapUrl = locEl.dataset.mapUrl || "";
-      const navUrl = locEl.dataset.navUrl || mapUrl;
-
-      const id = "SPZ-" + Math.floor(1000 + Math.random() * 9000);
-      const order = {
-        id,
-        customerName: document.getElementById("web-name").value.trim(),
-        phone,
-        service: document.getElementById("web-service").value,
-        address: `${streetAddr}, Landmark: ${landmark} | Area: ${areaName}`,
-        lat,
-        lng,
-        mapUrl,
-        navUrl,
-        pickupDate,
-        slot: slotLabel,
-        speed: document.getElementById("web-speed").value,
-        amount: 0,
-        status: "Pickup Scheduled",
-        source: "Web Booking (OTP Verified)",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-      };
-
-      orders.unshift(order);
-      window.orders = orders;
-      localStorage.setItem("spinzio_orders", JSON.stringify(orders));
-      if (typeof window.spinzioSaveOrder === "function") window.spinzioSaveOrder(order);
-
-      const card = document.getElementById("last-booking-card");
-      card.innerHTML = `<strong>Pickup Confirmed!</strong> ID: <span class="font-mono font-bold">${id}</span> • ${pickupDate} (${slotLabel}) • 20% OFF on 1st order.`;
-      card.classList.remove("hidden");
-      document.getElementById("track-input").value = id;
-      renderTracker();
-      e.target.reset();
-      delete locEl.dataset.lat;
-      delete locEl.dataset.lng;
-      delete locEl.dataset.mapUrl;
-      delete locEl.dataset.navUrl;
-      document.getElementById("gps-pin-status")?.classList.add("hidden");
-      document.getElementById("gmap-picker")?.classList.add("hidden");
-      document.getElementById("gmap-tip")?.classList.add("hidden");
-      populateNextSevenDays();
-      renderPickupSlots();
-      resetOtpVerification();
-      document.getElementById("otp-verify-row").classList.add("hidden");
-      showToast(`Booking ${id} confirmed!`);
-    }
-
-    function renderTracker() {
-      const list = window.orders || orders;
-      const q = (document.getElementById("track-input")?.value || "").trim().toLowerCase();
-      if (!q) return;
-      const matches = list.filter(o => String(o.id).toLowerCase() === q || String(o.phone) === q);
-      document.getElementById("customer-orders-list").innerHTML = matches.length
-        ? matches.map(o => `
-          <div class="p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p class="font-extrabold text-slate-900">${o.id} — ${o.customerName}</p>
-              <p class="text-xs text-slate-500">${o.service} • ${o.pickupDate || ""} (${o.slot || ""}) • ${o.address}</p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-cyan-50 text-cyan-800 text-xs font-extrabold">${o.status}</span>
-          </div>`).join("")
-        : `<p class="text-sm text-rose-600 font-semibold">No order found for "${q}".</p>`;
-    }
-    window.renderTracker = renderTracker;
-
-    populateNextSevenDays();
-    renderPickupSlots();
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/sw.js").catch(() => {});
-      });
-    }
-  </script>
-
-  <!-- Firebase Firestore + Phone Auth (spinzio-dab4d) -->
+  <!-- App Logic: Places API (New) + PIN Restriction + Firebase -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    // Firebase Config (spinzio-dab4d)
     const firebaseConfig = {
-      apiKey: "AIzaSyD6DVp7vEboKpXV2wfIQbBGkZOZC8ra9MM",
+      apiKey: "AIzaSyDj7BKDyLu-iq80idIghOYfZ1mFGReSGIQ",
       authDomain: "spinzio-dab4d.firebaseapp.com",
       projectId: "spinzio-dab4d",
-      storageBucket: "spinzio-dab4d.firebasestorage.app",
-      messagingSenderId: "724294041616",
-      appId: "1:724294041616:web:b722f07e7e9074053bca95",
-      measurementId: "G-2FLQW91TST"
+      storageBucket: "spinzio-dab4d.appspot.com"
     };
-
     const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
     const db = getFirestore(app);
-    const ordersCol = collection(db, "orders");
 
-    window.spinzioSendOTP = async function(tenDigitPhone, containerId = "recaptcha-container") {
-      if (!window.spinzioRecaptchaVerifier) {
-        window.spinzioRecaptchaVerifier = new RecaptchaVerifier(auth, containerId, { size: "invisible" });
+    // Serviceable PIN Codes
+    const ALLOWED_PINCODES = ["241001"];
+    let selectedCoords = { lat: 27.38873, lng: 80.12240 };
+    let detectedPincode = "";
+    let map, marker, geocoder;
+
+    // Populate 7-day Date Picker
+    const dateSelect = document.getElementById("pickupDate");
+    for (let i = 0; i < 7; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      const label = d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+      const opt = document.createElement("option");
+      opt.value = d.toISOString().split("T")[0];
+      opt.textContent = i === 0 ? `Today (${label})` : i === 1 ? `Tomorrow (${label})` : label;
+      dateSelect.appendChild(opt);
+    }
+
+    // Initialize Google Maps + Places API (New)
+    async function initMap() {
+      const { Map } = await google.maps.importLibrary("maps");
+      const { AutocompleteSuggestion } = await google.maps.importLibrary("places");
+      geocoder = new google.maps.Geocoder();
+
+      map = new Map(document.getElementById("map"), {
+        center: selectedCoords,
+        zoom: 15,
+        streetViewControl: false,
+        mapTypeControl: false
+      });
+
+      marker = new google.maps.Marker({
+        position: selectedCoords,
+        map,
+        draggable: true,
+        title: "Drag to exact pickup gate"
+      });
+
+      marker.addListener("dragend", () => {
+        const pos = marker.getPosition();
+        selectedCoords = { lat: pos.lat(), lng: pos.lng() };
+        reverseGeocodeAndCheckPin(selectedCoords);
+      });
+
+      // Places API (New) Autocomplete
+      const input = document.getElementById("localityInput");
+      const suggestionsBox = document.getElementById("suggestionsBox");
+
+      input.addEventListener("input", async () => {
+        const q = input.value.trim();
+        if (q.length < 3) {
+          suggestionsBox.innerHTML = "";
+          suggestionsBox.classList.add("hidden");
+          return;
+        }
+        try {
+          const { suggestions } = await AutocompleteSuggestion.fetchAutocompleteSuggestions({
+            input: q,
+            includedRegionCodes: ["in"],
+            locationBias: {
+              center: { lat: 27.394, lng: 80.131 },
+              radius: 10000
+            }
+          });
+          suggestionsBox.innerHTML = "";
+          if (!suggestions || suggestions.length === 0) {
+            suggestionsBox.classList.add("hidden");
+            return;
+          }
+          suggestions.forEach(s => {
+            const div = document.createElement("div");
+            div.className = "px-3 py-2 text-sm hover:bg-sky-50 cursor-pointer border-b last:border-b-0";
+            div.textContent = s.placePrediction.text.toString();
+            div.onclick = async () => {
+              input.value = div.textContent;
+              suggestionsBox.classList.add("hidden");
+              const place = s.placePrediction.toPlace();
+              await place.fetchFields({ fields: ["location", "addressComponents"] });
+              if (place.location) {
+                selectedCoords = { lat: place.location.lat(), lng: place.location.lng() };
+                map.setCenter(selectedCoords);
+                map.setZoom(17);
+                marker.setPosition(selectedCoords);
+              }
+              validatePincode(place.addressComponents);
+            };
+            suggestionsBox.appendChild(div);
+          });
+          suggestionsBox.classList.remove("hidden");
+        } catch (err) {
+          console.error("Places API (New) error:", err);
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!input.contains(e.target) && !suggestionsBox.contains(e.target)) {
+          suggestionsBox.classList.add("hidden");
+        }
+      });
+    }
+
+    function reverseGeocodeAndCheckPin(latLng) {
+      if (!geocoder) return;
+      geocoder.geocode({ location: latLng }, (results, status) => {
+        if (status === "OK" && results[0]) {
+          validatePincode(results[0].address_components);
+        }
+      });
+    }
+
+    function validatePincode(components) {
+      const statusEl = document.getElementById("pinStatus");
+      const submitBtn = document.getElementById("submitOrderBtn");
+      if (!components) return;
+      const pinObj = components.find(c => (c.types || []).includes("postal_code"));
+      detectedPincode = pinObj ? (pinObj.longText || pinObj.long_name || "") : "";
+
+      if (detectedPincode && ALLOWED_PINCODES.includes(detectedPincode)) {
+        statusEl.textContent = `✓ Service available in PIN ${detectedPincode}`;
+        statusEl.className = "text-xs font-semibold mt-1 text-emerald-600";
+        submitBtn.disabled = false;
+      } else if (detectedPincode) {
+        statusEl.textContent = `✕ Sorry, currently Spinzio serves only Hardoi (${ALLOWED_PINCODES.join(", ")}). Detected PIN: ${detectedPincode}`;
+        statusEl.className = "text-xs font-semibold mt-1 text-red-600";
+        submitBtn.disabled = true;
       }
-      const res = await signInWithPhoneNumber(auth, "+91" + tenDigitPhone, window.spinzioRecaptchaVerifier);
-      window.spinzioOtpConfirmation = res;
-      return true;
-    };
+    }
 
-    window.spinzioVerifyOTP = async function(otpCode) {
-      if (!window.spinzioOtpConfirmation) throw new Error("Request OTP first.");
-      return (await window.spinzioOtpConfirmation.confirm(String(otpCode).trim())).user;
-    };
+    // GPS Button
+    document.getElementById("gpsBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) return alert("GPS not supported on this browser.");
+      navigator.geolocation.getCurrentPosition(pos => {
+        selectedCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        if (map && marker) {
+          map.setCenter(selectedCoords);
+          map.setZoom(17);
+          marker.setPosition(selectedCoords);
+        }
+        reverseGeocodeAndCheckPin(selectedCoords);
+      }, () => alert("Please allow location permission to use GPS."));
+    });
 
-    window.spinzioSaveOrder = async function(order) {
+    // Submit Order to Firestore
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (detectedPincode && !ALLOWED_PINCODES.includes(detectedPincode)) {
+        return;
+      }
+      const btn = document.getElementById("submitOrderBtn");
+      const msg = document.getElementById("bookingMsg");
+      btn.disabled = true;
+      btn.textContent = "Booking...";
+
+      const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${selectedCoords.lat},${selectedCoords.lng}&travelmode=two-wheeler`;
+
       try {
-        await setDoc(doc(db, "orders", String(order.id)), { ...order, updatedAt: order.updatedAt || new Date().toISOString() }, { merge: true });
-      } catch (err) { console.error("Firebase save error:", err); }
-    };
-
-    const q = query(ordersCol, orderBy("updatedAt", "desc"));
-    onSnapshot(q, (snapshot) => {
-      const liveOrders = [];
-      snapshot.forEach((docSnap) => liveOrders.push(docSnap.data()));
-      if (liveOrders.length > 0) {
-        window.orders = liveOrders;
-        localStorage.setItem("spinzio_orders", JSON.stringify(liveOrders));
-        if (typeof window.renderTracker === "function") window.renderTracker();
-        if (typeof window.renderPickupSlots === "function") window.renderPickupSlots();
+        await addDoc(collection(db, "orders"), {
+          name: document.getElementById("custName").value.trim(),
+          phone: document.getElementById("custPhone").value.trim(),
+          locality: document.getElementById("localityInput").value.trim(),
+          houseStreet: document.getElementById("houseStreet").value.trim(),
+          landmark: document.getElementById("landmark").value.trim(),
+          pincode: detectedPincode || "241001",
+          pickupDate: document.getElementById("pickupDate").value,
+          pickupSlot: document.getElementById("pickupSlot").value,
+          serviceType: document.getElementById("serviceType").value,
+          lat: selectedCoords.lat,
+          lng: selectedCoords.lng,
+          navUrl,
+          status: "Scheduled",
+          createdAt: serverTimestamp()
+        });
+        msg.textContent = "✓ Pickup booked successfully! Our rider will reach you in your selected slot.";
+        msg.className = "text-sm text-center font-semibold mt-2 text-emerald-600";
+        e.target.reset();
+      } catch (err) {
+        console.error(err);
+        msg.textContent = "Booking failed. Please try again.";
+        msg.className = "text-sm text-center font-semibold mt-2 text-red-600";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirm Pickup Booking";
       }
     });
+
+    // Track Order
+    document.getElementById("trackBtn").addEventListener("click", async () => {
+      const phone = document.getElementById("trackPhone").value.trim();
+      const res = document.getElementById("trackResult");
+      if (!phone) return;
+      res.textContent = "Searching...";
+      try {
+        const q = query(collection(db, "orders"), where("phone", "==", phone));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          res.textContent = "No orders found for this mobile number.";
+          return;
+        }
+        res.innerHTML = "";
+        snap.forEach(doc => {
+          const o = doc.data();
+          const card = document.createElement("div");
+          card.className = "p-3 bg-slate-50 border rounded-lg mt-2";
+          card.innerHTML = `<strong>${o.serviceType}</strong> — Status: <span class="text-sky-600 font-semibold">${o.status}</span><br/><span class="text-xs text-slate-500">${o.pickupDate} | ${o.pickupSlot}</span>`;
+          res.appendChild(card);
+        });
+      } catch (err) {
+        res.textContent = "Unable to fetch orders right now.";
+      }
+    });
+
+    initMap();
   </script>
 </body>
 </html>
